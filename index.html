@@ -2,14 +2,21 @@
 <html lang="de"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LingBro</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LingBro">
+<meta name="theme-color" content="#131f24">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#131f24;color:#fff;padding-bottom:95px}
-header{position:sticky;top:0;background:#131f24;display:flex;justify-content:space-around;padding:16px;font-size:20px;font-weight:800;border-bottom:2px solid #37464f;z-index:5}
+header{position:sticky;top:0;background:#131f24;display:flex;justify-content:space-around;padding:16px;font-size:19px;font-weight:800;border-bottom:2px solid #37464f;z-index:5}
 main{max-width:560px;margin:auto;padding:16px;text-align:center}
 .big{width:90%;max-width:480px;padding:16px;margin:8px;border-radius:16px;border:2px solid #1899d6;border-bottom:5px solid #1899d6;background:#1cb0f6;color:#fff;font-size:18px;font-weight:900;cursor:pointer}
-.green{background:#58cc02;border-color:#58a700}
-.grey{background:#37464f;border-color:#37464f}
+.big:active{transform:translateY(3px);border-bottom-width:2px}
+.green{background:#58cc02;border-color:#58a700}.grey{background:#37464f;border-color:#37464f}
+.purple{background:#a560e8;border-color:#6d28b8}.orange{background:#ff9600;border-color:#e08600}
 .card,.option{border:2px solid #37464f;background:#202f36;color:#fff;border-radius:16px;padding:16px;margin:8px}
 .option{width:100%;font-size:19px;font-weight:700;cursor:pointer;text-align:left}
 .option.selected{border-color:#1cb0f6;background:#1a3442}
@@ -19,20 +26,29 @@ main{max-width:560px;margin:auto;padding:16px;text-align:center}
 .bar{height:16px;background:#37464f;border-radius:99px;overflow:hidden;margin:14px}
 .bar div{height:100%;background:#1cb0f6;transition:.3s}
 nav{position:fixed;bottom:0;left:0;right:0;background:#131f24;border-top:2px solid #37464f;display:flex;justify-content:space-around;padding:10px;z-index:5}
-nav button{background:none;border:2px solid transparent;color:#fff;font-size:26px;padding:8px 14px;border-radius:14px;cursor:pointer}
+nav button{background:none;border:2px solid transparent;color:#fff;font-size:25px;padding:8px 10px;border-radius:14px;cursor:pointer}
 nav button.active{background:#202f36;border-color:#1cb0f6}
-.node{width:76px;height:76px;border-radius:50%;border:none;border-bottom:7px solid rgba(0,0,0,.35);font-size:34px;cursor:pointer;margin:10px;color:#fff}
+.node{width:76px;height:76px;border-radius:38% 62% 55% 45%;border:none;border-bottom:7px solid rgba(0,0,0,.35);font-size:34px;cursor:pointer;margin:10px;color:#fff}
 .locked{background:#37464f!important;color:#7a8a91}
-.chapter{border-radius:18px;padding:18px;margin:20px 0 8px;text-align:left;color:#fff}
+.chapter{border-radius:18px;padding:18px;margin:22px 0 8px;text-align:left;color:#fff}
 .bubble{background:#202f36;border:2px solid #37464f;border-radius:18px;padding:14px;font-size:19px;font-weight:700;text-align:left;flex:1}
 .charRow{display:flex;align-items:center;gap:12px;margin:12px 0}
 #checkBtn{background:#37464f;color:#52656d;border-color:#37464f;position:fixed;bottom:84px;left:5%;z-index:6}
 #checkBtn.ready{background:#58cc02;color:#fff;border-color:#58a700}
-#feedback{display:none;position:fixed;bottom:84px;left:0;right:0;padding:20px;background:#202f36;z-index:7;text-align:left}
-#feedback.good{color:#58cc02}#feedback.bad{color:#ff4b4b}
-#feedback button{width:100%}
-input,select{width:100%;padding:15px;margin:8px 0;border-radius:14px;border:2px solid #37464f;background:#202f36;color:#fff;font-size:17px}
+#feedback{display:none;position:fixed;bottom:84px;left:0;right:0;padding:20px;background:#202f36;z-index:7;text-align:left;max-height:55vh;overflow:auto}
+#feedback.good{color:#58cc02}#feedback.bad{color:#ff4b4b}#feedback button{width:100%}
+input,select,textarea{width:100%;padding:15px;margin:8px 0;border-radius:14px;border:2px solid #37464f;background:#202f36;color:#fff;font-size:17px}
 a{color:#1cb0f6}small{color:#afafaf}
+.stageCard{border:2px solid #37464f;border-radius:20px;padding:16px;margin:12px 0;text-align:left;background:#202f36}
+.stageBar{height:14px;background:#37464f;border-radius:99px;overflow:hidden;margin:10px 0}
+.stageBar div{height:100%;background:#1cb0f6}
+.word{display:inline-block;border:2px solid #37464f;background:#202f36;color:#fff;border-radius:12px;padding:12px 14px;margin:5px;cursor:pointer;font-weight:800;font-size:18px}
+#answerLine{min-height:64px;border-bottom:2px solid #37464f;margin:16px 0;text-align:left}
+.chatL{text-align:left;margin:8px 0}.chatL span{display:inline-block;padding:12px 14px;border-radius:18px;font-weight:700;max-width:85%;background:#202f36;border:2px solid #37464f}
+.tapWord{border-bottom:3px dotted #ce82ff;cursor:pointer;border-radius:6px;padding:0 2px}
+.tapWord:active{background:#a560e8}
+#translationBar{display:none;position:fixed;left:12px;right:12px;bottom:158px;z-index:70;background:linear-gradient(160deg,#a560e8,#6d28b8);border:3px solid #e5b8ff;border-radius:20px;padding:16px;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#translationBar button{float:right;border:none;background:#fff;color:#6d28b8;font-size:20px;border-radius:12px;padding:6px 12px;cursor:pointer;font-weight:900}
 .charWrap{width:104px;height:104px;flex-shrink:0;position:relative}
 .charSvg{width:100%;height:100%;overflow:visible}
 .enter{animation:enter .7s cubic-bezier(.2,1.6,.4,1)}
@@ -45,24 +61,24 @@ a{color:#1cb0f6}small{color:#afafaf}
 @keyframes happy{0%,100%{transform:translateY(0)}35%{transform:translateY(-20px)}65%{transform:translateY(2px)}}
 .sad{animation:sad 1.4s ease-in-out infinite}
 @keyframes sad{0%,100%{transform:translateY(4px) rotate(-2deg)}50%{transform:translateY(7px) rotate(2deg)}}
-.celebrate{animation:celebrate .5s ease-in-out 6}
+.celebrate{animation:celebrate .5s ease-in-out 8}
 @keyframes celebrate{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-26px) rotate(-9deg)}75%{transform:translateY(-26px) rotate(9deg)}}
+.dance{animation:dance .45s ease-in-out 12}
+@keyframes dance{0%,100%{transform:translateX(0) rotate(-8deg)}25%{transform:translateX(-16px) translateY(-14px) rotate(8deg)}50%{transform:translateX(0) scale(1.08)}75%{transform:translateX(16px) translateY(-14px) rotate(-8deg)}}
 .eye{transform-origin:center;animation:blink 3.4s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-.mouth{transform-origin:center}
-.talking .mouth{animation:talk .32s ease-in-out infinite}
+.mouth{transform-origin:center}.talking .mouth{animation:talk .32s ease-in-out infinite}
 @keyframes talk{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.25)}}
-.head{transform-origin:50px 55px}
-.pupil{transition:transform .25s}
+.head{transform-origin:50px 55px}.pupil{transition:transform .25s}
 .lookLeft .pupil{transform:translateX(-3px)}.lookRight .pupil{transform:translateX(3px)}.lookUp .pupil{transform:translateY(-3px)}
 .armL{transform-origin:16px 64px;animation:armIdle 2s ease-in-out infinite}
 .armR{transform-origin:84px 64px;animation:wave 1.5s ease-in-out infinite}
 @keyframes armIdle{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-8deg)}}
 @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
-.happy .armL,.celebrate .armL{animation:armsUp .55s ease-in-out infinite}
-.happy .armR,.celebrate .armR{animation:armsUpR .55s ease-in-out infinite}
-@keyframes armsUp{0%,100%{transform:rotate(145deg)}50%{transform:rotate(165deg)}}
-@keyframes armsUpR{0%,100%{transform:rotate(-145deg)}50%{transform:rotate(-165deg)}}
+.happy .armL,.celebrate .armL,.dance .armL{animation:armsUp .5s ease-in-out infinite}
+.happy .armR,.celebrate .armR,.dance .armR{animation:armsUpR .5s ease-in-out infinite}
+@keyframes armsUp{0%,100%{transform:rotate(145deg)}50%{transform:rotate(170deg)}}
+@keyframes armsUpR{0%,100%{transform:rotate(-145deg)}50%{transform:rotate(-170deg)}}
 .sad .armL,.sad .armR{animation:none}
 .footL{transform-origin:38px 90px;animation:step .7s ease-in-out infinite}
 .footR{transform-origin:62px 90px;animation:step .7s ease-in-out infinite reverse}
@@ -70,8 +86,44 @@ a{color:#1cb0f6}small{color:#afafaf}
 .ear{transform-origin:center;animation:wiggle 2.6s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
 .shadow{position:absolute;bottom:2px;left:18%;width:64%;height:12px;background:rgba(0,0,0,.35);border-radius:50%}
-.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall linear forwards}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.firework{position:fixed;width:8px;height:8px;border-radius:50%;z-index:61;pointer-events:none;animation:boom 1.2s ease-out forwards}
+@keyframes boom{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.star{position:fixed;font-size:30px;z-index:61;pointer-events:none;animation:starFall 2.4s linear forwards}
+@keyframes starFall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(105vh) rotate(540deg)}}
+.trophy{font-size:90px;animation:trophyPop .8s cubic-bezier(.2,1.8,.4,1)}
+@keyframes trophyPop{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(0)}}
+#newCardOverlay{position:fixed;inset:0;background:#131f24;z-index:80;display:flex;flex-direction:column;align-items:center;padding:26px 20px 18px}
+.duoTop{width:100%;max-width:520px;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.duoClose{border:none;background:none;color:#afafaf;font-size:30px;cursor:pointer}
+.duoProgress{flex:1;height:16px;background:#37464f;border-radius:99px;overflow:hidden}
+.duoProgress div{height:100%;background:#a560e8;border-radius:99px;transition:width .4s}
+.duoCharRow{width:100%;max-width:520px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.duoBubble{background:#202f36;border:2px solid #37464f;border-radius:18px;padding:14px;font-size:19px;font-weight:800;text-align:left;flex:1}
+.flipWrap{width:320px;max-width:92vw;height:400px;perspective:1000px}
+.flipInner{width:100%;height:100%;position:relative;transition:transform .85s cubic-bezier(.3,1.3,.4,1);transform-style:preserve-3d}
+.flipInner.flipped{transform:rotateY(180deg)}
+.flipFace{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;padding:34px 22px 22px;text-align:center;border:2px solid #37464f;border-bottom:6px solid #37464f;background:#202f36;overflow:hidden}
+.flipBack{transform:rotateY(180deg)}
+.newBadge{background:#a560e8;color:#fff;font-weight:900;border-radius:99px;padding:6px 16px;margin-bottom:14px}
+.duoBlob{width:150px;height:150px;border-radius:46% 54% 58% 42%;background:linear-gradient(160deg,#ce82ff,#a560e8);display:flex;align-items:center;justify-content:center;font-size:84px;margin-bottom:22px;animation:bob 2s ease-in-out infinite}
+.duoWord{font-size:40px;font-weight:900;color:#fff}
+.duoSub{color:#afafaf;font-size:17px;margin-top:8px}
+.duoDivider{width:70%;border-top:2px solid #37464f;margin:20px 0}
+.duoTrans{font-size:34px;font-weight:900;color:#ce82ff}
+.duoExample{color:#d7e6ec;font-size:18px;line-height:1.45}
+.duoHint{margin-top:auto;color:#7a8a91;font-weight:800;font-size:15px}
+.duoSpeaker{border:2px solid #37464f;border-bottom:4px solid #37464f;background:#131f24;color:#1cb0f6;font-size:24px;border-radius:16px;padding:10px 18px;cursor:pointer;margin-top:14px}
+.duoBottom{width:100%;max-width:520px;margin-top:auto}
+.duoBtn{width:100%;padding:17px;border-radius:16px;border:2px solid #6d28b8;border-bottom:5px solid #6d28b8;background:#a560e8;color:#fff;font-size:19px;font-weight:900;cursor:pointer;letter-spacing:1px}
+.duoBtn:active{transform:translateY(3px);border-bottom-width:2px}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:250% 100%;animation:shineMove 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes shineMove{from{background-position:120% 0}to{background-position:-120% 0}}
+.cardSlideIn{animation:cardSlideIn .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes cardSlideIn{from{transform:translateX(70vw) rotate(8deg);opacity:0}to{transform:none;opacity:1}}
+.savedFly{animation:savedFly .8s ease-in forwards}
+@keyframes savedFly{to{transform:translateY(46vh) scale(.15) rotate(20deg);opacity:0}}
 </style></head><body>
 <header><span>💙 LingBro</span><span style="color:#ff9600">🔥 <span id="streak">0</span></span>
 <span style="color:#1cb0f6">💎 <span id="gems">500</span></span><span style="color:#ffc800">⚡ <span id="xpTop">0</span></span></header>
@@ -82,6 +134,7 @@ a{color:#1cb0f6}small{color:#afafaf}
 <nav>
 <button onclick="showPage('home')" id="nav-home">🏠</button>
 <button onclick="showPage('plan')" id="nav-plan">🗓️</button>
+<button onclick="showPage('scores')" id="nav-scores">📊</button>
 <button onclick="showPage('league')" id="nav-league">🏆</button>
 <button onclick="showPage('quests')" id="nav-quests">🎯</button>
 <button onclick="showPage('profile')" id="nav-profile">👤</button>
@@ -98,69 +151,156 @@ const SUBJECTS=[
 {id:'geo',name:'Erdkunde',icon:'🗺️',color:'#2b70c9'},
 {id:'coding',name:'Coding',icon:'💻',color:'#ce82ff'}];
 const TOPICS={
-mathe:['Zahlen und Rechnen','Mal und Geteilt','Brüche','Geometrie','Textaufgaben'],
-deutsch:['Wortarten','Rechtschreibung','Satzglieder','Lesen verstehen','Geschichten schreiben'],
-englisch:['Erste Wörter','Begrüßungen','Sätze bauen','Fragen stellen','Alltag sprechen'],
-sprachen:['Wörter lernen','Begrüßungen','Erste Sätze','Essen und Trinken','Gespräche'],
-bio:['Tiere','Pflanzen','Der Körper','Natur und Umwelt','Gesund leben'],
-geschichte:['Früher und heute','Römer','Mittelalter','Entdecker','Deutschland'],
-geo:['Karten lesen','Deutschland','Europa','Die Welt','Wetter und Klima'],
-coding:['Was ist Code?','HTML','CSS Farben','JavaScript','Deine erste Website']};
+mathe:['Zahlen und Rechnen','Mal und Geteilt','Brüche','Geometrie','Textaufgaben','Prozent','Gleichungen','Große Zahlen','Zeit und Geld','Mathe Profi'],
+deutsch:['Wortarten','Rechtschreibung','Satzglieder','Lesen verstehen','Geschichten schreiben','Zeiten','Kommas','Gedichte','Briefe schreiben','Deutsch Profi'],
+englisch:['Erste Wörter','Begrüßungen','Sätze bauen','Fragen stellen','Alltag sprechen','Essen bestellen','Familie','Schule','Reisen','Englisch Profi'],
+sprachen:['Wörter lernen','Begrüßungen','Erste Sätze bauen','Essen und Trinken','Familie und Menschen','Zuhause und Alltag','Einkaufen','Unterwegs','Gespräche führen','Richtiges Sprechen'],
+bio:['Tiere','Pflanzen','Der Körper','Natur und Umwelt','Gesund leben','Sinne','Wald','Wasser','Wetter und Tiere','Bio Profi'],
+geschichte:['Früher und heute','Römer','Mittelalter','Entdecker','Deutschland','Ägypter','Ritter','Erfindungen','Weltkrieg Wissen','Geschichte Profi'],
+geo:['Karten lesen','Deutschland','Europa','Die Welt','Wetter und Klima','Flüsse und Berge','Länder','Ozeane','Städte','Geo Profi'],
+coding:['Was ist Code?','HTML','CSS Farben','JavaScript','Deine erste Website','Knöpfe','Spiele bauen','Variablen','Schleifen','Coding Profi']};
+const EXPLAIN={
+mathe:'**So geht Mathe:** Lies die Aufgabe langsam. Überlege: Plus, Minus, Mal oder Geteilt? Rechne in kleinen Schritten und prüfe am Ende. Beispiel: 7 × 8, rechne 7 × 4 = 28 und verdopple: 56.',
+deutsch:'**So geht Deutsch:** Nomen sind Dingwörter und werden groß geschrieben. Verben sind Tunwörter. Adjektive sind Wiewörter. Kannst du der, die, das davor sagen? Dann ist es ein Nomen.',
+englisch:'**So geht Englisch:** Sprich jedes Wort laut mit. Cat = Katze, Dog = Hund, Water = Wasser. Sätze gehen fast wie Deutsch: I drink water.',
+sprachen:'**So geht Sprachen lernen:** Erst einzelne Wörter, dann kleine Sätze. Sprich laut nach und benutze die Wörter im echten Leben. Fehler sind normal.',
+bio:'**So geht Bio:** Alles Lebendige braucht Wasser, Luft und Nahrung. Pflanzen machen mit Licht ihr eigenes Essen.',
+geschichte:'**So geht Geschichte:** Römer bauten Straßen und Städte. Im Mittelalter gab es Burgen und Ritter. Frag dich: Wie haben die Menschen damals gelebt?',
+geo:'**So geht Erdkunde:** Auf Karten ist oben fast immer Norden. Berlin ist die Hauptstadt von Deutschland. Der größte Ozean ist der Pazifik.',
+coding:'**So geht Coding:** HTML ist das Gerüst, CSS macht Farben, JavaScript macht Knöpfe lebendig. Genau so ist LingBro gebaut!'};
 const BANK={
-deutsch:[['Was ist ein Nomen?',['Ein Dingwort','Ein Tunwort','Ein Wiewort'],0,'Nomen sind Dingwörter, zum Beispiel Hund oder Schule.'],
+deutsch:[['Was ist ein Nomen?',['Ein Dingwort','Ein Tunwort','Ein Wiewort'],0,'Nomen sind Dingwörter wie Hund oder Schule. Man schreibt sie groß.'],
 ['Welches Wort ist ein Verb?',['schnell','laufen','Haus'],1,'Verben sind Tunwörter. Laufen kann man tun.'],
-['Wie schreibt man richtig?',['Schule','schule','SCHULE'],0,'Nomen schreibt man groß: die Schule.'],
+['Wie schreibt man richtig?',['Schule','schule','SCHULE'],0,'Schule ist ein Nomen, also groß: die Schule.'],
 ['Was ist ein Adjektiv?',['Ein Wiewort','Ein Dingwort','Ein Satzzeichen'],0,'Adjektive sagen wie etwas ist: groß, schnell, blau.'],
-['Welcher Satz ist richtig?',['Der Hund läuft.','Hund der läuft.','Läuft Hund der.'],0,'Subjekt zuerst: Der Hund läuft.']],
-englisch:[['Was heißt Katze?',['Cat','Dog','House'],0,'Cat heißt Katze.'],
-['Was heißt Danke?',['Please','Thank you','Hello'],1,'Thank you heißt Danke.'],
-['Was heißt Wasser?',['Food','Water','Milk'],1,'Water heißt Wasser.'],
-['Wie sagt man Hallo?',['Goodbye','Hello','Sorry'],1,'Hello heißt Hallo.'],
-['Was heißt Haus?',['House','Book','Door'],0,'House heißt Haus.']],
-sprachen:[['Was heißt Hund auf Englisch?',['Dog','Cat','Bird'],0,'Dog heißt Hund.'],
-['Was heißt Hallo auf Spanisch?',['Hola','Gracias','Adiós'],0,'Hola heißt Hallo.'],
-['Was heißt Danke auf Französisch?',['Bonjour','Merci','Pardon'],1,'Merci heißt Danke.'],
-['Was heißt Wasser auf Englisch?',['Water','Bread','Apple'],0,'Water heißt Wasser.'],
-['Was heißt Tschüss auf Spanisch?',['Hola','Adiós','Por favor'],1,'Adiós heißt Tschüss.']],
-bio:[['Was brauchen Pflanzen zum Wachsen?',['Licht und Wasser','Nur Dunkelheit','Gar nichts'],0,'Pflanzen brauchen Licht, Wasser und Luft.'],
-['Welches Tier ist ein Säugetier?',['Fisch','Hund','Frosch'],1,'Hunde sind Säugetiere, sie bekommen lebende Babys.'],
+['Welcher Satz ist richtig?',['Der Hund läuft.','Hund der läuft.','Läuft Hund der.'],0,'Zuerst wer etwas tut, dann was er tut.']],
+bio:[['Was brauchen Pflanzen?',['Licht und Wasser','Nur Dunkelheit','Gar nichts'],0,'Pflanzen brauchen Licht, Wasser und Luft.'],
+['Welches Tier ist ein Säugetier?',['Fisch','Hund','Frosch'],1,'Hunde bekommen lebende Babys und säugen sie.'],
 ['Womit atmen wir?',['Mit der Lunge','Mit dem Magen','Mit den Knochen'],0,'Die Lunge nimmt Sauerstoff aus der Luft.'],
-['Was macht das Herz?',['Es pumpt Blut','Es verdaut Essen','Es denkt'],0,'Das Herz pumpt Blut durch den ganzen Körper.'],
+['Was macht das Herz?',['Es pumpt Blut','Es verdaut Essen','Es denkt'],0,'Das Herz pumpt Blut durch den Körper.'],
 ['Welche Tiere legen Eier?',['Hühner','Hunde','Katzen'],0,'Hühner legen Eier.']],
-geschichte:[['Wer baute große Straßen und Städte in Europa?',['Die Römer','Die Wikinger','Die Piraten'],0,'Die Römer bauten Straßen, Städte und Wasserleitungen.'],
-['Womit schrieben Menschen ganz früher?',['Mit Stein und Höhlenbildern','Mit Handys','Mit Computern'],0,'Früher malten Menschen Bilder in Höhlen.'],
-['Was gab es im Mittelalter?',['Burgen und Ritter','Autos','Flugzeuge'],0,'Im Mittelalter gab es Burgen, Ritter und Könige.'],
-['Wer fuhr mit Schiffen um die Welt?',['Entdecker','Ritter','Bauern'],0,'Entdecker fuhren mit Schiffen in neue Länder.'],
+geschichte:[['Wer baute große Straßen in Europa?',['Die Römer','Die Wikinger','Die Piraten'],0,'Die Römer bauten Straßen, Städte und Wasserleitungen.'],
+['Womit schrieben Menschen ganz früher?',['Mit Höhlenbildern','Mit Handys','Mit Computern'],0,'Früher malten Menschen Bilder in Höhlen.'],
+['Was gab es im Mittelalter?',['Burgen und Ritter','Autos','Flugzeuge'],0,'Im Mittelalter gab es Burgen und Ritter.'],
+['Wer fuhr mit Schiffen in neue Länder?',['Entdecker','Ritter','Bauern'],0,'Entdecker fuhren über die Ozeane.'],
 ['Was ist ein Museum?',['Ein Ort mit alten Sachen','Ein Supermarkt','Eine Schule'],0,'Im Museum sieht man Sachen von früher.']],
-geo:[['Was ist die Hauptstadt von Deutschland?',['Berlin','München','Hamburg'],0,'Berlin ist die Hauptstadt von Deutschland.'],
-['Welcher ist der größte Ozean?',['Pazifik','Atlantik','Indischer Ozean'],0,'Der Pazifik ist der größte Ozean.'],
-['Was zeigt eine Karte?',['Orte und Wege','Nur Bilder','Nur Zahlen'],0,'Karten zeigen wo Orte, Flüsse und Straßen sind.'],
+geo:[['Hauptstadt von Deutschland?',['Berlin','München','Hamburg'],0,'Berlin ist die Hauptstadt.'],
+['Größter Ozean?',['Pazifik','Atlantik','Indischer Ozean'],0,'Der Pazifik ist der größte Ozean.'],
+['Was zeigt eine Karte?',['Orte und Wege','Nur Bilder','Nur Zahlen'],0,'Karten zeigen Städte, Flüsse und Straßen.'],
 ['In welchem Erdteil liegt Deutschland?',['Europa','Afrika','Asien'],0,'Deutschland liegt in Europa.'],
-['Was misst ein Thermometer?',['Temperatur','Regen','Wind'],0,'Ein Thermometer misst wie warm es ist.']],
-coding:[['Womit macht man eine Website Überschrift?',['<h1>','<p>','<br>'],0,'h1 ist die größte Überschrift.'],
-['Was macht CSS?',['Farben und Aussehen','Nur Rechnen','Nur Speichern'],0,'CSS macht Farben, Größen und Abstände.'],
-['Was macht JavaScript?',['Knöpfe funktionieren lassen','Nur Bilder malen','Nur Text'],0,'JavaScript macht Sachen klickbar und lebendig.'],
-['Wie heißt ein Knopf in HTML?',['<button>','<knopf>','<click>'],0,'button ist Englisch für Knopf.'],
-['Was bedeutet Code?',['Anweisungen für den Computer','Ein Geheimwort','Ein Spiel'],0,'Code sind Anweisungen, die der Computer ausführt.']]};
+['Was misst ein Thermometer?',['Temperatur','Regen','Wind'],0,'Es misst wie warm es ist.']],
+coding:[['Große Überschrift in HTML?',['<h1>','<p>','<br>'],0,'h1 ist die größte Überschrift.'],
+['Was macht CSS?',['Farben und Aussehen','Nur Rechnen','Nur Speichern'],0,'CSS macht Farben und Abstände.'],
+['Was macht JavaScript?',['Knöpfe funktionieren lassen','Nur Bilder malen','Nur Text'],0,'JavaScript macht Sachen klickbar.'],
+['Knopf in HTML?',['<button>','<knopf>','<click>'],0,'button ist Englisch für Knopf.'],
+['Was bedeutet Code?',['Anweisungen für den Computer','Ein Geheimwort','Ein Spiel'],0,'Code sind Anweisungen für den Computer.']]};
+const LANGS={en:['🇺🇸','Englisch','en-US'],es:['🇪🇸','Spanisch','es-ES'],fr:['🇫🇷','Französisch','fr-FR'],ja:['🇯🇵','Japanisch','ja-JP'],it:['🇮🇹','Italienisch','it-IT'],pt:['🇵🇹','Portugiesisch','pt-PT'],ko:['🇰🇷','Koreanisch','ko-KR'],nl:['🇳🇱','Niederländisch','nl-NL'],tr:['🇹🇷','Türkisch','tr-TR'],pl:['🇵🇱','Polnisch','pl-PL'],sv:['🇸🇪','Schwedisch','sv-SE'],ru:['🇷🇺','Russisch','ru-RU'],de:['🇩🇪','Deutsch','de-DE']};
+const LANG_ORDER=['en','es','fr','ja','it','pt','ko','nl','tr','pl','sv','ru','de'];
+const WORDS=[
+['Katze','🐱',{en:'Cat',es:'Gato',fr:'Chat',ja:'ねこ',it:'Gatto',pt:'Gato',ko:'고양이',nl:'Kat',tr:'Kedi',pl:'Kot',sv:'Katt',ru:'Кошка',de:'Katze'}],
+['Hund','🐶',{en:'Dog',es:'Perro',fr:'Chien',ja:'いぬ',it:'Cane',pt:'Cão',ko:'개',nl:'Hond',tr:'Köpek',pl:'Pies',sv:'Hund',ru:'Собака',de:'Hund'}],
+['Wasser','💧',{en:'Water',es:'Agua',fr:'Eau',ja:'みず',it:'Acqua',pt:'Água',ko:'물',nl:'Water',tr:'Su',pl:'Woda',sv:'Vatten',ru:'Вода',de:'Wasser'}],
+['Hallo','👋',{en:'Hello',es:'Hola',fr:'Bonjour',ja:'こんにちは',it:'Ciao',pt:'Olá',ko:'안녕하세요',nl:'Hallo',tr:'Merhaba',pl:'Cześć',sv:'Hej',ru:'Привет',de:'Hallo'}],
+['Danke','🙏',{en:'Thank you',es:'Gracias',fr:'Merci',ja:'ありがとう',it:'Grazie',pt:'Obrigado',ko:'감사합니다',nl:'Dank je',tr:'Teşekkürler',pl:'Dziękuję',sv:'Tack',ru:'Спасибо',de:'Danke'}],
+['Haus','🏠',{en:'House',es:'Casa',fr:'Maison',ja:'いえ',it:'Casa',pt:'Casa',ko:'집',nl:'Huis',tr:'Ev',pl:'Dom',sv:'Hus',ru:'Дом',de:'Haus'}],
+['Buch','📚',{en:'Book',es:'Libro',fr:'Livre',ja:'ほん',it:'Libro',pt:'Livro',ko:'책',nl:'Boek',tr:'Kitap',pl:'Książka',sv:'Bok',ru:'Книга',de:'Buch'}],
+['Apfel','🍎',{en:'Apple',es:'Manzana',fr:'Pomme',ja:'りんご',it:'Mela',pt:'Maçã',ko:'사과',nl:'Appel',tr:'Elma',pl:'Jabłko',sv:'Äpple',ru:'Яблоко',de:'Apfel'}],
+['Milch','🥛',{en:'Milk',es:'Leche',fr:'Lait',ja:'ぎゅうにゅう',it:'Latte',pt:'Leite',ko:'우유',nl:'Melk',tr:'Süt',pl:'Mleko',sv:'Mjölk',ru:'Молоко',de:'Milch'}],
+['Freund','🧑',{en:'Friend',es:'Amigo',fr:'Ami',ja:'ともだち',it:'Amico',pt:'Amigo',ko:'친구',nl:'Vriend',tr:'Arkadaş',pl:'Przyjaciel',sv:'Vän',ru:'Друг',de:'Freund'}]];
+const SENTENCES=[
+['Ich bin Ben','🙋',['I am Ben','Yo soy Ben','Je suis Ben','わたしは ベンです','Io sono Ben','Eu sou o Ben','저는 벤이에요','Ik ben Ben','Ben Benim','Jestem Ben','Jag är Ben','Я Бен','Ich bin Ben']],
+['Ben kommt in mein Haus','🏠',['Ben comes to my house','Ben viene a mi casa','Ben vient dans ma maison','ベンは わたしの いえに きます','Ben viene a casa mia','O Ben vem à minha casa','벤이 우리 집에 와요','Ben komt naar mijn huis','Ben evime geliyor','Ben przychodzi do mojego domu','Ben kommer till mitt hus','Бен приходит в мой дом','Ben kommt in mein Haus']],
+['Wie geht es dir?','💬',['How are you?','¿Cómo estás?','Comment vas-tu ?','げんきですか','Come stai?','Como estás?','어떻게 지내세요?','Hoe gaat het?','Nasılsın?','Jak się masz?','Hur mår du?','Как дела?','Wie geht es dir?']],
+['Mir geht es gut, danke','😀',['I am fine, thank you','Estoy bien, gracias','Je vais bien, merci','げんきです、ありがとう','Sto bene, grazie','Estou bem, obrigado','잘 지내요, 감사합니다','Het gaat goed, dank je','İyiyim, teşekkürler','Mam się dobrze, dziękuję','Jag mår bra, tack','У меня всё хорошо, спасибо','Mir geht es gut, danke']],
+['Ich möchte Wasser, bitte','💧',['I would like water, please','Quiero agua, por favor',"Je voudrais de l'eau, s'il vous plaît",'みずを ください','Voglio acqua, per favore','Quero água, por favor','물 주세요','Ik wil water, alsjeblieft','Su istiyorum, lütfen','Chcę wodę, proszę','Jag vill ha vatten, tack','Я хочу воду, пожалуйста','Ich möchte Wasser, bitte']],
+['Wo ist die Schule?','🏫',['Where is the school?','¿Dónde está la escuela?','Où est l\'école ?','がっこうは どこですか','Dov\'è la scuola?','Onde fica a escola?','학교는 어디예요?','Waar is de school?','Okul nerede?','Gdzie jest szkoła?','Var är skolan?','Где школа?','Wo ist die Schule?']],
+['Das ist meine Mama','👩',['This is my mom','Esta es mi mamá',"C'est ma maman",'これは わたしの おかあさんです','Questa è mia mamma','Esta é minha mãe','이분은 우리 엄마예요','Dit is mijn mama','Bu benim annem','To jest moja mama','Det här är min mamma','Это моя мама','Das ist meine Mama']],
+['Ich lerne jeden Tag','📚',['I learn every day','Yo aprendo cada día','J\'apprends chaque jour','わたしは まいにち まなびます','Io imparo ogni giorno','Eu aprendo todos os dias','저는 매일 배워요','Ik leer elke dag','Ben her gün öğreniyorum','Uczę się każdego dnia','Jag lär mig varje dag','Я учусь каждый день','Ich lerne jeden Tag']],
+['Bis bald, Ben!','👋',['See you soon, Ben!','¡Hasta pronto, Ben!','À bientôt, Ben !','またね、ベン','A presto, Ben!','Até logo, Ben!','또 봐요, 벤!','Tot snel, Ben!','Görüşürüz, Ben!','Do zobaczenia, Ben!','Vi ses snart, Ben!','До скорого, Бен!','Bis bald, Ben!']]];
+const DIALOGUES=[
+{who:'Ben',say:2,answers:[3,0,8],correct:0,exp:'Ben fragt wie es dir geht. Du antwortest: Mir geht es gut, danke.'},
+{who:'Ben',say:0,answers:[0,3,6],correct:0,exp:'Ben stellt sich vor. Du kannst dich auch vorstellen.'},
+{who:'Mama',say:5,answers:[5,3,1],correct:1,exp:'Auf eine Frage antwortet man freundlich, zum Beispiel: Mir geht es gut, danke.'}];
+const STAGES=[
+{name:'Stufe 1',desc:'Ich lerne meine ersten Wörter und Sätze.',from:0,to:15},
+{name:'Stufe 2',desc:'Ich kann mich vorstellen und einfache Fragen beantworten.',from:16,to:40},
+{name:'Stufe 3',desc:'Ich kann über meinen Alltag und meine Familie sprechen.',from:41,to:70},
+{name:'Stufe 4',desc:'Ich kann Erlebnisse schildern und Pläne machen.',from:71,to:90},
+{name:'Stufe 5',desc:'Ich kann meine Meinung sagen und Gründe erklären.',from:91,to:105},
+{name:'Stufe 6',desc:'Ich fühle mich sicher und spreche spontan.',from:106,to:115},
+{name:'Stufe 7',desc:'Ich verstehe fast alles und spreche fließend.',from:116,to:122},
+{name:'Stufe 8',desc:'Ich spreche wie ein Profi.',from:123,to:130}];
+const STAGE_SECTIONS=[10,30,50,70,90,105,120,130];
+const STAGE_GOALS=['Lern deine ersten Wörter und Sätze.','Lern Wörter und Grammatik für einfache Kommunikation.',
+'Lern Sätze für einfache Gespräche.','Sprich über Erlebnisse, Pläne und deine Meinung.',
+'Verstehe längere Gespräche und antworte sicher.','Sprich spontan über fast jedes Thema.',
+'Verstehe fast alles, auch schwierige Texte.','Sprich wie ein Profi, fast wie ein Muttersprachler.'];
+const SECTION_TOPICS=['Stell dich vor','Sprich über deine Familie','Sprich über deine Haustiere','Bestell Essen und Trinken',
+'Sprich über deine Schule','Frag nach dem Weg','Geh einkaufen','Sprich über dein Zuhause','Sprich über deine Hobbys',
+'Mach Pläne mit Freunden','Schildere Urlaubserlebnisse','Sprich über das Wetter','Geh zum Arzt','Fahr mit dem Bus',
+'Eröffne ein Bankkonto','Gib Sicherheitstipps für die Stadt','Sprich über deinen Beruf','Erzähl von gestern',
+'Sprich über morgen','Beschreibe Menschen','Sprich über Gefühle','Diskutiere ein Thema','Erzähl eine Geschichte',
+'Sprich über Filme und Musik','Verstehe Nachrichten','Schreib eine Nachricht','Führe ein Telefonat','Sprich über Sport',
+'Sprich über die Natur','Plane eine Reise'];
+const GRAMMAR=[
+'**Schritt 1:** Lerne zuerst die Wörter. **Schritt 2:** Baue Sätze wie „Ich bin Ben“. **Schritt 3:** Sprich jeden Satz laut nach.',
+'**Schritt 1:** Fragen beginnen mit Wie, Wo oder Was. **Schritt 2:** Antworte in ganzen Sätzen. **Schritt 3:** Benutze bitte und danke.',
+'**Schritt 1:** Sage was du jeden Tag machst. **Schritt 2:** Verbinde Sätze mit und und aber. **Schritt 3:** Erzähl kleine Gespräche.',
+'**Schritt 1:** Erzähle von gestern. **Schritt 2:** Sage deine Pläne für morgen. **Schritt 3:** Erkläre deine Meinung mit weil.',
+'**Schritt 1:** Verstehe längere Sätze. **Schritt 2:** Antworte ohne lange nachzudenken. **Schritt 3:** Benutze neue Wörter.',
+'**Schritt 1:** Sprich frei über ein Thema. **Schritt 2:** Wechsle die Zeiten. **Schritt 3:** Korrigiere dich selbst.',
+'**Schritt 1:** Verstehe schwierige Wörter aus dem Zusammenhang. **Schritt 2:** Fasse Texte zusammen. **Schritt 3:** Diskutiere mit Gründen.',
+'**Schritt 1:** Sprich fließend und genau. **Schritt 2:** Benutze Sprichwörter. **Schritt 3:** Du beherrschst die Sprache komplett!'];
+const EXTRA_WORDS={
+en:{i:'ich',am:'bin',is:'ist',you:'du',my:'mein',to:'zu / nach',the:'der / die / das',please:'bitte',where:'wo',how:'wie',comes:'kommt',house:'Haus',school:'Schule',water:'Wasser',friend:'Freund',mom:'Mama',learn:'lerne',every:'jeden',day:'Tag',soon:'bald',fine:'gut',would:'würde',like:'hätte gern'},
+es:{yo:'ich',soy:'bin',es:'ist',mi:'mein',a:'zu / nach',la:'die',el:'der',dónde:'wo',cómo:'wie',viene:'kommt',casa:'Haus',escuela:'Schule',agua:'Wasser',amigo:'Freund',mamá:'Mama',cada:'jeden',día:'Tag',pronto:'bald',bien:'gut',quiero:'ich möchte',gracias:'danke',hola:'hallo'},
+fr:{je:'ich',suis:'bin',est:'ist',ma:'meine',mon:'mein',dans:'in',le:'der',la:'die',où:'wo',comment:'wie',vient:'kommt',maison:'Haus',école:'Schule',eau:'Wasser',ami:'Freund',maman:'Mama',chaque:'jeden',jour:'Tag',bientôt:'bald',bien:'gut',merci:'danke',bonjour:'hallo'}};
 let profile=JSON.parse(localStorage.getItem('lingbroProfile')||'null');
 let xp=+localStorage.getItem('xp')||0,gems=localStorage.getItem('gems')===null?500:+localStorage.getItem('gems');
-let streak=+localStorage.getItem('streak')||0;
+let streak=+localStorage.getItem('streak')||0,lang=localStorage.getItem('lang')||'en';
 let done=JSON.parse(localStorage.getItem('lingbroDone')||'{}');
+let langDone=JSON.parse(localStorage.getItem('lingbroLangDone')||'{}');
+let savedNew=JSON.parse(localStorage.getItem('lingbroNewWords')||'[]');
 let aiProvider=localStorage.getItem('aiProvider')||'groq',aiKey=localStorage.getItem('aiKey')||'',aiModel=localStorage.getItem('aiModel')||'';
 let aiPlan=localStorage.getItem('aiPlan')||'';
-let course=null,level=0,questions=[],qi=0,selected=null,correctCount=0;
+let reminderTime=localStorage.getItem('reminderTime')||'17:00';
+let remindersOn=localStorage.getItem('remindersOn')==='1';
+let course=null,level=0,questions=[],qi=0,selected=null,correctCount=0,built=[];
+let viewStage=null,viewSection=null,cardQueue=[],cardTotal=0,cardForQuestion=-1;
 const app=document.getElementById('app'),checkBtn=document.getElementById('checkBtn'),feedback=document.getElementById('feedback');
 const AI_PROVIDERS={
 groq:{name:'⚡ Groq (kostenlos!)',base:'https://api.groq.com/openai/v1',site:'console.groq.com/keys',url:'https://console.groq.com/keys',hint:'Kostenlos! Anmelden und "Create API Key" drücken.'},
 openrouter:{name:'🌐 OpenRouter',base:'https://openrouter.ai/api/v1',site:'openrouter.ai/keys',url:'https://openrouter.ai/keys',hint:'Modelle mit :free kosten nichts.'},
 openai:{name:'🤖 OpenAI',base:'https://api.openai.com/v1',site:'platform.openai.com/api-keys',url:'https://platform.openai.com/api-keys',hint:'Kostet Geld.'},
-grok:{name:'🚀 Grok (xAI)',base:'https://api.x.ai/v1',site:'console.x.ai',url:'https://console.x.ai',hint:'Mit X anmelden, API Keys, Create API Key.'}};
+grok:{name:'🚀 Grok (xAI)',base:'https://api.x.ai/v1',site:'console.x.ai',url:'https://console.x.ai',hint:'Mit X anmelden, API Keys, Create API Key.'},
+deepseek:{name:'🐋 DeepSeek',base:'https://api.deepseek.com/v1',site:'platform.deepseek.com/api_keys',url:'https://platform.deepseek.com/api_keys',hint:'Anmelden und Create API key drücken.'}};
 function save(){localStorage.setItem('xp',xp);localStorage.setItem('gems',gems);localStorage.setItem('streak',streak);
-localStorage.setItem('lingbroDone',JSON.stringify(done));
+localStorage.setItem('lang',lang);localStorage.setItem('lingbroDone',JSON.stringify(done));
+localStorage.setItem('lingbroLangDone',JSON.stringify(langDone));
+localStorage.setItem('lingbroNewWords',JSON.stringify(savedNew));
 if(profile)localStorage.setItem('lingbroProfile',JSON.stringify(profile));}
 function update(){document.getElementById('streak').textContent=streak;document.getElementById('gems').textContent=gems;document.getElementById('xpTop').textContent=xp;save();}
 function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+function score(){return Math.min(130,Math.round(xp/8*10)/10);}
+function myStage(){const s=score();const i=STAGES.findIndex(x=>s<=x.to);return i<0?7:i;}
+function isLangCourse(){return course&&(course.id==='sprachen'||course.id==='englisch');}
+function langKey(){return course&&course.id==='englisch'?'en':lang;}
+function sentenceIn(s,l){return s[2][LANG_ORDER.indexOf(l)];}
+function stageStartLevel(st){let n=0;for(let i=0;i<st;i++)n+=STAGE_SECTIONS[i]*10;return n;}
+function levelInfo(n){let st=0;while(st<7&&n>=stageStartLevel(st+1))st++;
+const rest=n-stageStartLevel(st);return{stufe:st,abschnitt:Math.floor(rest/10),level:rest%10};}
+function tasksInLevel(st){return Math.min(20,10+st*2);}
+function courseProgress(){return isLangCourse()?(langDone[langKey()]||0):(done[course.id]||0);}
+function setCourseProgress(n){if(isLangCourse())langDone[langKey()]=n;else done[course.id]=n;save();}
+function chapterTopic(st,sec){
+if(isLangCourse())return SECTION_TOPICS[(st*7+sec)%SECTION_TOPICS.length];
+const t=TOPICS[course.id];return t[(st*3+sec)%t.length]+(sec>=t.length?' '+(Math.floor(sec/t.length)+1):'');}
+function stageGoalText(st){return isLangCourse()?STAGE_GOALS[st]:
+['Lern die Grundlagen Schritt für Schritt.','Übe einfache Aufgaben sicher.','Verstehe schwierigere Aufgaben.',
+'Löse Aufgaben fast ohne Hilfe.','Werde sicher und schnell.','Meistere schwierige Themen.',
+'Verstehe fast alles wie ein Profi.','Du beherrschst '+course.name+' komplett!'][st];}
 let audioCtx=null;
 function tone(f,s,d){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
 const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;
@@ -169,10 +309,23 @@ o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+s);o.s
 function soundOk(){tone(880,0,.12);tone(1318,.09,.22);}
 function soundBad(){tone(220,0,.25);tone(185,.08,.3);}
 function soundClick(){tone(600,0,.05);}
-function confetti(){const c=['#1cb0f6','#58cc02','#ffc800','#ff86d0','#ce82ff'];
-for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';
+function soundFanfare(){[523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f,i*.14,.3));}
+function confetti(n=70){const c=['#1cb0f6','#58cc02','#ffc800','#ff86d0','#ce82ff'];
+for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';
 d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];
-d.style.animationDuration=(1.6+Math.random()*1.6)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800);}}
+d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.6)+'s';
+document.body.appendChild(d);setTimeout(()=>d.remove(),4000);}}
+function fireworks(){const c=['#1cb0f6','#ffc800','#ff86d0','#58cc02','#ff4b4b'];
+for(let b=0;b<5;b++){const cx=15+Math.random()*70,cy=15+Math.random()*35;
+for(let i=0;i<26;i++){const d=document.createElement('div');d.className='firework';
+const a=i/26*Math.PI*2,dist=70+Math.random()*90;
+d.style.left=cx+'vw';d.style.top=cy+'vh';d.style.background=c[b%5];
+d.style.setProperty('--x',Math.cos(a)*dist+'px');d.style.setProperty('--y',Math.sin(a)*dist+'px');
+d.style.animationDelay=(b*.45)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200);}}}
+function starRain(){for(let i=0;i<36;i++){const d=document.createElement('div');d.className='star';
+d.textContent=['⭐','🌟','✨','💙'][i%4];d.style.left=Math.random()*96+'vw';
+d.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000);}}
+function specialAnimation(){confetti(130);fireworks();starRain();soundFanfare();}
 const CHAR_TYPES=['owl','bear','fox','frog','lion'];
 function charSVG(type,state='idle'){
 const skins={owl:['#1cb0f6','#8fe3ff','#ff9600'],bear:['#b07a45','#e0b184','#5b3a1e'],fox:['#ff9600','#ffd8a8','#c25e00'],frog:['#2ecc71','#b8f1cc','#1e8449'],lion:['#ffc800','#ffe89a','#d35400']};
@@ -207,57 +360,75 @@ el.classList.remove('lookLeft','lookRight','lookUp');const r=Math.random();
 if(r<.3)el.classList.add('lookLeft');else if(r<.6)el.classList.add('lookRight');else if(r<.8)el.classList.add('lookUp');},2200);
 function charBubble(t){const type=CHAR_TYPES[Math.floor(Math.random()*CHAR_TYPES.length)];
 return `<div class="charRow">${charSVG(type,'idle')}<div class="bubble">${t}</div></div>`;}
+function speakWord(t,l){try{const u=new SpeechSynthesisUtterance(t);u.lang=LANGS[l][2];speechSynthesis.speak(u);}catch(e){}}
+function speak(t){setCharState('talking');speakWord(t,langKey());setTimeout(()=>setCharState('idle'),1200);}
 function showPage(p){soundClick();checkBtn.style.display='none';feedback.style.display='none';
+const tb=document.getElementById('translationBar');if(tb)tb.style.display='none';
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 const n=document.getElementById('nav-'+p);if(n)n.classList.add('active');
 if(!profile){drawOnboarding();return;}
-if(p==='home')drawHome();else if(p==='plan')drawPlan();else if(p==='league')drawLeague();
-else if(p==='quests')drawQuests();else if(p==='profile')drawProfile();else if(p==='settings')drawSettings();update();}
+if(p==='home')drawHome();else if(p==='plan')drawPlan();else if(p==='scores')drawScores();
+else if(p==='league')drawLeague();else if(p==='quests')drawQuests();
+else if(p==='profile')drawProfile();else if(p==='settings')drawSettings();update();}
+function profileForm(prefix,p){
+return `<div class="card" style="text-align:left">
+<label><b>Wie heißt du?</b></label><input id="${prefix}Name" placeholder="Dein Name" value="${p?esc(p.name):''}">
+<label><b>In welche Klasse gehst du?</b></label>
+<select id="${prefix}Class">${Array.from({length:13},(_,i)=>`<option value="${i+1}" ${p&&p.klasse===i+1?'selected':''}>Klasse ${i+1}</option>`).join('')}</select>
+<label><b>Auf welche Schule gehst du?</b></label>
+<select id="${prefix}School">${['Grundschule','Hauptschule','Realschule','Gymnasium','Gesamtschule','Oberschule','Berufsschule','Andere Schule'].map(s=>`<option ${p&&p.schule===s?'selected':''}>${s}</option>`).join('')}</select>
+<label><b>Wie heißt deine Schule? (freiwillig)</b></label><input id="${prefix}SchoolName" placeholder="Name deiner Schule" value="${p?esc(p.schulname||''):''}">
+<label><b>Bundesland</b></label>
+<select id="${prefix}Land">${['Sachsen-Anhalt','Bayern','Baden-Württemberg','Berlin','Brandenburg','Bremen','Hamburg','Hessen','Mecklenburg-Vorpommern','Niedersachsen','Nordrhein-Westfalen','Rheinland-Pfalz','Saarland','Sachsen','Schleswig-Holstein','Thüringen'].map(s=>`<option ${p&&p.land===s?'selected':''}>${s}</option>`).join('')}</select>
+<label><b>Was ist schwer für dich?</b></label>
+<select id="${prefix}Hard">${SUBJECTS.map(s=>`<option ${p&&p.schwer===s.name?'selected':''}>${s.name}</option>`).join('')}</select>
+</div>`;}
+function readProfile(prefix){
+return{name:document.getElementById(prefix+'Name').value.trim()||'Bro',
+klasse:+document.getElementById(prefix+'Class').value,
+schule:document.getElementById(prefix+'School').value,
+schulname:document.getElementById(prefix+'SchoolName').value.trim(),
+land:document.getElementById(prefix+'Land').value,
+schwer:document.getElementById(prefix+'Hard').value};}
 function drawOnboarding(){
 app.innerHTML=`<div style="display:flex;justify-content:center">${charSVG('owl','happy')}</div>
 <h1>Willkommen bei LingBro! 💙</h1>
 <p>Ich bin Lingo, dein blauer Lern-Vogel. Erzähl mir von deiner Schule, dann mache ich dir einen Lernplan.</p>
-<div class="card" style="text-align:left">
-<label><b>Wie heißt du?</b></label><input id="obName" placeholder="Dein Name">
-<label><b>In welche Klasse gehst du?</b></label>
-<select id="obClass">${Array.from({length:13},(_,i)=>`<option value="${i+1}">Klasse ${i+1}</option>`).join('')}</select>
-<label><b>Auf welche Schule gehst du?</b></label>
-<select id="obSchool"><option>Grundschule</option><option>Hauptschule</option><option>Realschule</option>
-<option>Gymnasium</option><option>Gesamtschule</option><option>Oberschule</option><option>Berufsschule</option><option>Andere Schule</option></select>
-<label><b>Wie heißt deine Schule? (freiwillig)</b></label><input id="obSchoolName" placeholder="Name deiner Schule">
-<label><b>Bundesland</b></label>
-<select id="obLand"><option>Sachsen-Anhalt</option><option>Bayern</option><option>Baden-Württemberg</option><option>Berlin</option>
-<option>Brandenburg</option><option>Bremen</option><option>Hamburg</option><option>Hessen</option><option>Mecklenburg-Vorpommern</option>
-<option>Niedersachsen</option><option>Nordrhein-Westfalen</option><option>Rheinland-Pfalz</option><option>Saarland</option>
-<option>Sachsen</option><option>Schleswig-Holstein</option><option>Thüringen</option></select>
-<label><b>Was ist schwer für dich?</b></label>
-<select id="obHard">${SUBJECTS.map(s=>`<option>${s.name}</option>`).join('')}</select>
-</div>
+${profileForm('ob',null)}
 <button class="big green" onclick="finishOnboarding()">MEINEN LERNPLAN MACHEN</button>`;}
-function finishOnboarding(){
-profile={name:document.getElementById('obName').value.trim()||'Bro',
-klasse:+document.getElementById('obClass').value,
-schule:document.getElementById('obSchool').value,
-schulname:document.getElementById('obSchoolName').value.trim(),
-land:document.getElementById('obLand').value,
-schwer:document.getElementById('obHard').value};
-save();confetti();showPage('plan');}
+function finishOnboarding(){profile=readProfile('ob');save();confetti();showPage('plan');}
 function mySubjects(){
 let ids=['mathe','deutsch','englisch','sprachen','bio','geschichte','geo','coding'];
-if(profile.klasse<=2)ids=['mathe','deutsch','englisch','bio','geo','coding'];
+if(profile.klasse<=2)ids=['mathe','deutsch','englisch','sprachen','bio','geo','coding'];
 return ids.map(id=>SUBJECTS.find(s=>s.id===id));}
 function drawHome(){
 app.innerHTML=`<div style="display:flex;justify-content:center">${charSVG('owl','idle')}</div>
 <h1>Hallo ${esc(profile.name)}! 👋</h1>
 <p>Klasse ${profile.klasse} · ${esc(profile.schule)}${profile.schulname?' · '+esc(profile.schulname):''}</p>
+<div class="card"><b>📊 Score: ${String(score()).replace('.',',')}</b> · ${STAGES[myStage()].name}<br>
+<small>${STAGES[myStage()].desc}</small>
+<div class="stageBar"><div style="width:${score()/130*100}%"></div></div></div>
 <button class="big green" onclick="showPage('plan')">🗓️ MEIN LERNPLAN</button>
 <button class="big" onclick="openAI()">🤖 KI FRAGEN</button>
-<h2>Deine Kurse</h2><p><small>Tippe auf einen Kurs, dann bist du wirklich in dem Kurs drin.</small></p>
+<button class="big purple" onclick="drawNewThings()">💜 NEUE SACHEN (${savedNew.length})</button>
+<button class="big orange" onclick="drawReminders()">🔔 ERINNERUNGEN</button>
+<h2>Deine Kurse</h2><p><small>Jeder Kurs: Stufe 1 mit 10 Kapiteln bis Stufe 8 mit 130 Kapiteln.</small></p>
 <div class="grid">${mySubjects().map(s=>{
-const d=done[s.id]||0;
+course=s;const prog=courseProgress();const info=levelInfo(prog);
 return `<button class="course" onclick="openCourse('${s.id}')"><span>${s.icon}</span>${s.name}
-<br><small>${d}/25 Level geschafft</small>
-<div class="bar" style="margin:8px 0"><div style="width:${d/25*100}%;background:${s.color}"></div></div></button>`;}).join('')}</div>`;}
+<br><small>Stufe ${info.stufe+1}, Kapitel ${info.abschnitt+1}</small></button>`;}).join('')}</div>`;
+course=null;}
+function drawScores(){const s=score(),cur=myStage();
+app.innerHTML=`<div style="display:flex;justify-content:center">${charSVG('owl','happy')}</div>
+<h1>📊 Dein Score</h1>
+<div class="card"><b style="font-size:24px">Score: ${String(s).replace('.',',')}</b><br>
+<small>${STAGES[cur].name}: ${STAGES[cur].desc}</small></div>`+
+STAGES.map((st,i)=>{const pct=i<cur?100:i===cur?Math.max(0,Math.min(100,Math.round((s-st.from)/(st.to-st.from)*100))):0;
+return `<div class="stageCard" style="${i===cur?'border-color:#1cb0f6':''}">
+<b style="font-size:20px">${i<cur?'✅':i===cur?'🔵':'🔒'} ${st.name}</b>
+<span style="float:right;color:#afafaf">Score ${st.from}–${st.to} · ${STAGE_SECTIONS[i]} Kapitel</span><br>
+<small>${st.desc}</small><div class="stageBar"><div style="width:${pct}%"></div></div>
+<small>${pct}% geschafft</small></div>`;}).join('');}
 function localPlan(){
 const hard=SUBJECTS.find(s=>s.name===profile.schwer);
 return `<div class="card" style="text-align:left"><b>📋 Dein Plan für Klasse ${profile.klasse}, ${esc(profile.schule)}, ${esc(profile.land)}</b><br><br>
@@ -277,101 +448,475 @@ mySubjects().map(s=>`<div class="card" style="text-align:left"><b>${s.icon} ${s.
 <button class="big" style="background:${s.color};border-color:${s.color}" onclick="openCourse('${s.id}')">${s.name.toUpperCase()} STARTEN</button></div>`).join('');}
 async function makeAiPlan(){
 const out=document.getElementById('planOut');
-if(!aiKey||!aiModel){out.innerHTML='<div class="card">❌ Für den KI-Plan brauchst du einen kostenlosen Key. Geh auf ⚙️ Einstellungen, da steht genau wo du ihn bekommst. Dein normaler Plan oben geht auch ohne KI!</div>';return;}
-out.innerHTML='<p>⏳ KI schaut sich deine Klasse und Schule an und macht deinen Plan...</p>';
-const a=await askAI('Mache einen kurzen Lernplan für ein Kind in Klasse '+profile.klasse+' an einer '+profile.schule+' in '+profile.land+', Deutschland. Schweres Fach: '+profile.schwer+'. Sage welche Themen in dieser Klassenstufe normalerweise drankommen und mache einen Wochenplan Montag bis Freitag, je 10 Minuten. Kurz und einfach.');
+if(!aiKey||!aiModel){out.innerHTML='<div class="card">❌ Für den KI-Plan brauchst du einen kostenlosen Key in den ⚙️ Einstellungen. Dein normaler Plan oben geht auch ohne KI!</div>';return;}
+out.innerHTML='<p>⏳ KI macht deinen Plan...</p>';
+const a=await askAI('Mache einen kurzen Lernplan für ein Kind in Klasse '+profile.klasse+' an einer '+profile.schule+' in '+profile.land+', Deutschland. Schweres Fach: '+profile.schwer+'. Wochenplan Montag bis Freitag, je 10 Minuten. Kurz und einfach.');
 if(a){aiPlan=a;localStorage.setItem('aiPlan',a);drawPlan();}}
 function openCourse(id){soundClick();course=SUBJECTS.find(s=>s.id===id);
+viewStage=null;viewSection=null;
 checkBtn.style.display='none';feedback.style.display='none';
-const unlocked=done[id]||0;let h=`<button class="big grey" onclick="showPage('home')">⬅️ ALLE KURSE</button>
-<h1>${course.icon} ${course.name}</h1><p>Klasse ${profile.klasse} · ${unlocked}/25 Level geschafft</p>`;
-TOPICS[id].forEach((t,ch)=>{
-h+=`<div class="chapter" style="background:${course.color}"><b>Kapitel ${ch+1}: ${t}</b><br>
-<small style="color:#fff">5 Level</small>
-<button class="big grey" onclick="explainTopic('${id}',${ch})">💡 ERKLÄRUNG ANSEHEN</button></div>`;
-const off=[0,70,35,-35,-70];
-for(let k=0;k<5;k++){const n=ch*5+k;
-if(n===unlocked)h+=`<div style="font-weight:900;color:#1cb0f6;transform:translateX(${off[k]}px)">START ⬇️</div>`;
-h+=`<div style="transform:translateX(${off[k]}px)"><button class="node ${n>unlocked?'locked':''}" style="background:${course.color}" onclick="tapLevel(${n})">${n>unlocked?'🔒':(n<unlocked?'✓':course.icon)}</button></div>`;}});
-app.innerHTML=h;window.scrollTo(0,0);}
-function explainTopic(id,ch){
-const texts={
-mathe:'Bei Mathe hilft: erst langsam lesen, dann rechnen, dann prüfen. Kleine Schritte sind besser als schnell raten.',
-deutsch:'Nomen schreibt man groß. Verben sind Tunwörter. Adjektive sagen wie etwas ist.',
-englisch:'Sprich die Wörter laut mit. So merkst du sie dir viel besser.',
-sprachen:'Lerne erst einzelne Wörter, dann baue Sätze daraus.',
-bio:'Alles Lebendige braucht Wasser, Luft und Nahrung.',
-geschichte:'Geschichte ist wie eine lange Geschichte über Menschen von früher.',
-geo:'Auf Karten ist oben fast immer Norden.',
-coding:'HTML ist das Gerüst, CSS ist die Farbe, JavaScript macht Knöpfe lebendig.'};
+if(id==='sprachen'){drawLanguagePicker();return;}
+drawCoursePath();}
+function drawLanguagePicker(){
+app.innerHTML=`<button class="big grey" onclick="showPage('home')">⬅️ ALLE KURSE</button>
+<div style="display:flex;justify-content:center">${charSVG('owl','happy')}</div>
+<h1>🌍 Welche Sprache?</h1><p>Alle 13 Sprachen sind da!</p>
+<div class="grid">${Object.keys(LANGS).map(k=>`
+<button class="course" onclick="pickLanguage('${k}')"><span>${LANGS[k][0]}</span>${LANGS[k][1]}
+${k===lang?'<br><small>✅ ausgewählt</small>':''}</button>`).join('')}</div>`;}
+function pickLanguage(k){lang=k;save();soundClick();viewStage=null;viewSection=null;drawCoursePath();}
+function drawCoursePath(){
+checkBtn.style.display='none';feedback.style.display='none';
+const prog=courseProgress(),cur=levelInfo(prog);
+if(viewStage===null)viewStage=cur.stufe;
+if(viewSection===null)viewSection=cur.abschnitt;
+const st=viewStage,sec=Math.min(viewSection,STAGE_SECTIONS[st]-1);
+const secStart=stageStartLevel(st)+sec*10;
+let h=`<button class="big grey" onclick="showPage('home')">⬅️ ALLE KURSE</button>
+<h1>${course.icon} ${course.name}${isLangCourse()?' '+LANGS[langKey()][0]+' '+LANGS[langKey()][1]:''}</h1>
+<p>📊 Score ${String(score()).replace('.',',')} · 🔥 ${streak} · ⚡ ${xp}</p>
+${course.id==='sprachen'?`<button class="big" onclick="drawLanguagePicker()">🌍 SPRACHE WECHSELN</button>`:''}
+<div class="grid">${STAGES.map((s,i)=>`
+<button class="course" onclick="viewStage=${i};viewSection=0;drawCoursePath()" style="${i===st?'border-color:#1cb0f6':''}">
+<span>${i<cur.stufe?'✅':i===cur.stufe?'🔵':'🔒'}</span>Stufe ${i+1}
+<br><small>${STAGE_SECTIONS[i]} Kapitel</small></button>`).join('')}</div>
+<h2>Stufe ${st+1}</h2><p>${stageGoalText(st)}</p>
+<p><small>Tippe ein Kapitel an. Jedes Kapitel hat 10 Level mit ${tasksInLevel(st)} Aufgaben.</small></p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center">`;
+for(let i=0;i<STAGE_SECTIONS[st];i++){
+const start=stageStartLevel(st)+i*10;
+const state=prog>=start+10?'✅':prog>=start?'🔵':'🔒';
+h+=`<button class="word" style="${i===sec?'border-color:#1cb0f6;background:#1a3442':''}"
+onclick="viewSection=${i};drawCoursePath()">${state} ${i+1}</button>`;}
+h+=`</div>
+<div class="chapter" style="background:${prog>=secStart+10?'#58cc02':prog>=secStart?'#1cb0f6':'#37464f'}">
+<small style="color:#fff">STUFE ${st+1}, KAPITEL ${sec+1} VON ${STAGE_SECTIONS[st]}</small><br>
+<b style="font-size:22px">${chapterTopic(st,sec)}</b>
+<button class="big grey" onclick="guidebook(${st},${sec})">📓 GUIDEBOOK</button></div>`;
+const off=[0,70,35,-35,-70,0,70,35,-35,0];
+for(let k=0;k<10;k++){const n=secStart+k;
+if(n===prog)h+=`<div style="font-weight:900;color:#58cc02;transform:translateX(${off[k]}px)">START ⬇️</div>`;
+h+=`<div style="transform:translateX(${off[k]}px)">
+<button class="node ${n>prog?'locked':''}" style="background:${n<prog?'#58cc02':course.color}"
+onclick="tapLevel(${n})">${n>prog?'🔒':n<prog?'✓':(k===9?'🏆':'⭐')}</button></div>`;
+if(k===4)h+='<div style="display:flex;justify-content:flex-start;margin-left:10px">'+charSVG(CHAR_TYPES[sec%5],'idle')+'</div>';}
+h+=`<div style="font-size:52px;margin-left:170px;cursor:pointer" onclick="openChest()">🎁</div>`;
+const nextStart=secStart+10;
+if(nextStart>prog)h+=`<div class="card"><b style="color:#58cc02">HIERHIN SPRINGEN?</b><br>
+<button class="node" style="background:#58cc02" onclick="jumpTest(${nextStart})">⏩</button>
+<br><small>Schaffe den Test mit 8 von 10, dann geht das nächste Kapitel auf.</small></div>`;
+if(st<7)h+=`<div class="card"><small style="color:#1cb0f6;font-weight:900">ANSCHLIESSEND</small>
+<h2>Stufe ${st+2}</h2><p>${stageGoalText(st+1)}<br><b>${STAGE_SECTIONS[st+1]} Kapitel</b></p>
+<button class="big" onclick="viewStage=${st+1};viewSection=0;drawCoursePath();window.scrollTo(0,0)">WEITER</button></div>`;
+else h+=`<div class="card"><h2>🏆 Stufe 8</h2><p>130 Kapitel. Am Ende beherrschst du ${isLangCourse()?LANGS[langKey()][1]:course.name} komplett!</p></div>`;
+app.innerHTML=h;setTimeout(decorateWords,60);}
+function openChest(){gems+=20;update();specialAnimation();alert('🎁 Truhe geöffnet! +20 💎');}
+function guidebook(st,sec){
+let extra='';
+if(isLangCourse()){const l=langKey();
+extra='<h3>🔤 Wörter</h3>'+WORDS.map(w=>`<div class="card" style="text-align:left">${w[1]} <b>${w[0]}</b> = ${w[2][l]}
+<button onclick="speakWord('${w[2][l].replace(/'/g,"\\'")}','${l}')">🔊</button></div>`).join('')
++'<h3>💬 Sätze</h3>'+SENTENCES.map(s=>`<div class="card" style="text-align:left">${s[1]} <b>${s[0]}</b><br>${sentenceIn(s,l)}
+<button onclick="speakWord('${sentenceIn(s,l).replace(/'/g,"\\'")}','${l}')">🔊</button></div>`).join('');}
 app.innerHTML=`<div style="display:flex;justify-content:center">${charSVG('owl','idle')}</div>
-<h2>${TOPICS[id][ch]}</h2><div class="card" style="text-align:left">💡 ${texts[id]}</div>
-<button class="big green" onclick="openCourse('${id}')">ZUM KURS</button>`;}
-function tapLevel(n){const unlocked=done[course.id]||0;
-if(n>unlocked){alert('🔒 Erst das Level davor schaffen!');return;}
-startLevel(n);}
+<p><small>STUFE ${st+1}, KAPITEL ${sec+1} VON ${STAGE_SECTIONS[st]}</small></p>
+<h2>📓 ${chapterTopic(st,sec)}</h2>
+<div class="card" style="text-align:left">${md(isLangCourse()?GRAMMAR[st]:EXPLAIN[course.id])}<br><br>
+<b>Schritt für Schritt:</b><br>
+1️⃣ Lies diese Erklärung langsam.<br>
+2️⃣ Mache Level 1 mit ${tasksInLevel(st)} Aufgaben.<br>
+3️⃣ Lies bei jedem Fehler die ausführliche Erklärung.<br>
+4️⃣ Nach 10 Leveln ist das Kapitel geschafft.<br>
+5️⃣ In Stufe ${st+1} warten insgesamt ${STAGE_SECTIONS[st]} Kapitel auf dich.</div>
+${extra}
+<button class="big green" onclick="drawCoursePath()">ZUM WEG</button>`;
+setTimeout(decorateWords,60);}
+function tapLevel(n){const prog=courseProgress();
+if(n>prog){alert('🔒 Erst die Level davor schaffen!');return;}
+const info=levelInfo(n);
+app.innerHTML=`<div style="display:flex;justify-content:center">${charSVG('owl','happy')}</div>
+<p><small>STUFE ${info.stufe+1}, KAPITEL ${info.abschnitt+1} VON ${STAGE_SECTIONS[info.stufe]}</small></p>
+<h2>${chapterTopic(info.stufe,info.abschnitt)}</h2>
+<p>Level ${info.level+1} von 10 · ${tasksInLevel(info.stufe)} Aufgaben</p>
+<div class="card" style="text-align:left">${md(isLangCourse()?GRAMMAR[info.stufe]:EXPLAIN[course.id])}</div>
+<button class="big green" onclick="startLevel(${n})">START</button>
+<button class="big grey" onclick="guidebook(${info.stufe},${info.abschnitt})">📓 ERST GUIDEBOOK LESEN</button>
+<button class="big grey" onclick="drawCoursePath()">ABBRECHEN</button>`;}
 function mathQuestions(){
 const k=profile.klasse,max=k<=2?20:k<=4?100:k<=6?500:1000,qs=[];
 for(let i=0;i<5;i++){let a,b,op,ans,exp;
-if(k>=5&&i===4){a=2+Math.floor(Math.random()*8);ans=a*a;op=a+'²';exp=a+' mal '+a+' ist '+ans+'.';}
-else if(i%3===2){b=2+Math.floor(Math.random()*9);ans=2+Math.floor(Math.random()*9);a=b*ans;op=a+' : '+b;exp=b+' mal '+ans+' ist '+a+', also ist '+a+' : '+b+' = '+ans+'.';}
-else if(i%3===1){a=2+Math.floor(Math.random()*Math.min(max,50));b=2+Math.floor(Math.random()*12);ans=a*b;op=a+' × '+b;exp=a+' mal '+b+' ist '+ans+'.';}
-else{a=Math.floor(Math.random()*max);b=Math.floor(Math.random()*max);ans=a+b;op=a+' + '+b;exp=a+' plus '+b+' ist '+ans+'.';}
+if(k>=5&&i===4){a=2+Math.floor(Math.random()*8);ans=a*a;op=a+'²';
+exp=a+'² bedeutet '+a+' mal '+a+'. Das ist '+ans+'.';}
+else if(i%3===2){b=2+Math.floor(Math.random()*9);ans=2+Math.floor(Math.random()*9);a=b*ans;op=a+' : '+b;
+exp='Frag dich: '+b+' mal was ist '+a+'? '+b+' × '+ans+' = '+a+', also ist '+a+' : '+b+' = '+ans+'.';}
+else if(i%3===1){a=2+Math.floor(Math.random()*Math.min(max,50));b=2+Math.floor(Math.random()*12);ans=a*b;op=a+' × '+b;
+exp=a+' × '+b+' bedeutet: '+a+' wird '+b+' mal zusammengezählt. Das ergibt '+ans+'.';}
+else{a=Math.floor(Math.random()*max);b=Math.floor(Math.random()*max);ans=a+b;op=a+' + '+b;
+exp='Rechne in Schritten: erst die Zehner, dann die Einer. '+a+' + '+b+' = '+ans+'.';}
 const opts=shuffle([ans,ans+1,Math.max(0,ans-1),ans+10].filter((v,j,arr)=>arr.indexOf(v)===j));
 while(opts.length<3)opts.push(ans+opts.length+2);
 qs.push({q:'Was ist '+op+'?',a:opts.map(String),c:opts.indexOf(ans),exp:exp});}
 return qs;}
-function startLevel(n){level=n;qi=0;correctCount=0;
-if(course.id==='mathe')questions=mathQuestions();
-else questions=shuffle(BANK[course.id]).map(x=>{
+function makeLangQuestions(count){
+const l=langKey(),qs=[];
+while(qs.length<count){
+const type=qs.length%5;
+if(type===0||type===3){const w=WORDS[Math.floor(Math.random()*WORDS.length)];
+const opts=shuffle([w,...shuffle(WORDS.filter(x=>x!==w)).slice(0,2)]);
+qs.push({q:w[1]+' Was heißt „'+w[0]+'“ auf '+LANGS[l][1]+'?',
+a:opts.map(x=>x[2][l]),c:opts.indexOf(w),say:w[2][l],
+exp:'Schritt für Schritt: Das Bild '+w[1]+' hilft dir. „'+w[0]+'“ heißt „'+w[2][l]+'“. Sprich es 3 mal laut nach.'});}
+else if(type===1){const s=SENTENCES[Math.floor(Math.random()*SENTENCES.length)];
+const target=sentenceIn(s,l);
+if(l!=='ja'&&l!=='ko'&&l!=='ru'){
+qs.push({t:'build',q:s[1]+' Baue den Satz: „'+s[0]+'“',
+words:shuffle(target.replace(/[¿?¡!.,]/g,'').split(' ')),
+answer:target.replace(/[¿?¡!.,]/g,'').split(' '),say:target,
+exp:'Schritt für Schritt: Der Satz beginnt mit „'+target.split(' ')[0]+'“. Ganzer Satz: „'+target+'“ = „'+s[0]+'“.'});}
+else{const opts=shuffle([s,...shuffle(SENTENCES.filter(x=>x!==s)).slice(0,2)]);
+qs.push({q:s[1]+' Was heißt „'+s[0]+'“?',a:opts.map(x=>sentenceIn(x,l)),
+c:opts.indexOf(s),say:target,exp:'„'+s[0]+'“ heißt „'+target+'“.'});}}
+else if(type===2){const s=SENTENCES[Math.floor(Math.random()*SENTENCES.length)];
+const opts=shuffle([s,...shuffle(SENTENCES.filter(x=>x!==s)).slice(0,2)]);
+qs.push({q:'💬 Was heißt „'+s[0]+'“ auf '+LANGS[l][1]+'?',
+a:opts.map(x=>sentenceIn(x,l)),c:opts.indexOf(s),say:sentenceIn(s,l),
+exp:'Merke dir den ganzen Satz: „'+sentenceIn(s,l)+'“. Solche Sätze brauchst du jeden Tag.'});}
+else{const d=DIALOGUES[Math.floor(Math.random()*DIALOGUES.length)];
+const sayS=SENTENCES[d.say],opts=d.answers.map(i=>SENTENCES[i]);
+qs.push({t:'dialogue',q:'💬 Tägliches Gespräch: Was antwortest du?',
+chat:[['l',d.who+': '+sentenceIn(sayS,l)]],
+a:opts.map(x=>sentenceIn(x,l)),c:d.correct,say:sentenceIn(sayS,l),
+exp:d.exp+' Antwort: „'+sentenceIn(opts[d.correct],l)+'“.'});}}
+return qs;}
+function makeQuestions(count){
+if(isLangCourse())return makeLangQuestions(count);
+const qs=[];
+while(qs.length<count){
+if(course.id==='mathe')qs.push(...mathQuestions());
+else qs.push(...shuffle(BANK[course.id]).map(x=>{
 const opts=shuffle(x[1].map((t,i)=>({t,ok:i===x[2]})));
-return{q:x[0],a:opts.map(o=>o.t),c:opts.findIndex(o=>o.ok),exp:x[3]};});
-showQ();}
-function showQ(){selected=null;feedback.style.display='none';
-checkBtn.style.display='block';checkBtn.classList.remove('ready');
+return{q:x[0],a:opts.map(o=>o.t),c:opts.findIndex(o=>o.ok),exp:'Schritt für Schritt: '+x[3]};}));}
+return qs.slice(0,count);}
+function startLevel(n){level=n;qi=0;correctCount=0;cardForQuestion=-1;
+questions=makeQuestions(tasksInLevel(levelInfo(n).stufe));showQ();}
+function jumpTest(n){level=n;qi=0;correctCount=0;cardForQuestion=-1;
+questions=makeQuestions(10);questions.jumpTo=n;showQ();}
+function findNewWords(q){
+if(!isLangCourse())return[];
+const l=langKey(),found=[];
+const texts=[q.q||'',q.say||'',...(q.a||[]),...(q.answer||[])].join(' | ');
+WORDS.forEach(w=>{const foreign=w[2][l];
+if(texts.includes('„'+w[0]+'“')||texts.includes(foreign)){
+if(!savedNew.some(s=>s.lang===l&&s.foreign===foreign)&&!found.some(f=>f.foreign===foreign))
+found.push({german:w[0],foreign:foreign,icon:w[1],lang:l,
+example:'„'+w[0]+'“ heißt auf '+LANGS[l][1]+' „'+foreign+'“.'});}});
+if(q.answer)q.answer.forEach(word=>{
+const clean=word.replace(/[¿?¡!.,]/g,'');
+if(clean.length<3)return;
+if(WORDS.some(w=>w[2][l].toLowerCase()===clean.toLowerCase()))return;
+if(!savedNew.some(s=>s.lang===l&&s.foreign.toLowerCase()===clean.toLowerCase())&&
+!found.some(f=>f.foreign.toLowerCase()===clean.toLowerCase()))
+found.push({german:'aus dem Satz',foreign:clean,icon:'💬',lang:l,
+example:'Dieses Wort kommt in deinem Satz vor: „'+q.answer.join(' ')+'“'});});
+return found;}
+function showQ(){
 const q=questions[qi];
-app.innerHTML=`<button onclick="openCourse('${course.id}')" style="float:left;border:none;background:none;color:#fff;font-size:26px">✖️</button>
+if(cardForQuestion!==qi){
+const fresh=findNewWords(q);
+if(fresh.length){cardQueue=fresh;cardTotal=fresh.length;cardForQuestion=qi;showNextCard();return;}}
+selected=null;built=[];feedback.style.display='none';
+checkBtn.style.display='block';checkBtn.classList.remove('ready');
+const info=levelInfo(level);
+app.innerHTML=`<button onclick="drawCoursePath()" style="float:left;border:none;background:none;color:#fff;font-size:26px">✖️</button>
 <div class="bar"><div style="width:${qi/questions.length*100}%"></div></div>
-<p><b>${course.icon} ${course.name}</b> · Level ${level+1} · Frage ${qi+1} von ${questions.length}</p>
+<p><b>${course.icon} ${course.name}</b> · Stufe ${info.stufe+1}, Kapitel ${info.abschnitt+1}: ${chapterTopic(info.stufe,info.abschnitt)}<br>
+Level ${info.level+1} · Aufgabe ${qi+1} von ${questions.length}</p>
 ${charBubble(esc(q.q))}
-${q.a.map((a,i)=>`<button class="option" onclick="select(this,${i})">${esc(a)}</button>`).join('')}`;}
+${q.chat?q.chat.map(c=>`<div class="chatL"><span>${esc(c[1])}</span></div>`).join(''):''}
+${q.say?`<button class="big" onclick="speak('${q.say.replace(/'/g,"\\'")}')">🔊 ANHÖREN</button>`:''}
+${q.t==='build'?'<div id="answerLine"></div><div id="wordBank">'+q.words.map(w=>`<span class="word" onclick="addWord(this,'${w.replace(/'/g,"\\'")}')">${esc(w)}</span>`).join('')+'</div>'
+:q.a.map((a,i)=>`<button class="option" onclick="select(this,${i})">${esc(a)}</button>`).join('')}`;
+setTimeout(decorateWords,60);}
+function addWord(el,w){soundClick();built.push(w);el.style.visibility='hidden';
+document.getElementById('answerLine').innerHTML=built.map((x,i)=>`<span class="word" onclick="removeWord(${i})">${esc(x)}</span>`).join('');
+checkBtn.classList.add('ready');setCharState('thinking');}
+function removeWord(i){built.splice(i,1);
+document.getElementById('answerLine').innerHTML=built.map((x,j)=>`<span class="word" onclick="removeWord(${j})">${esc(x)}</span>`).join('');
+document.querySelectorAll('#wordBank .word').forEach(el=>{if(!built.includes(el.textContent))el.style.visibility='visible';});}
 function select(btn,i){document.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));
 btn.classList.add('selected');selected=i;checkBtn.classList.add('ready');soundClick();setCharState('thinking');}
-function checkAnswer(){if(selected===null)return;const q=questions[qi],ok=selected===q.c;
+function checkAnswer(){const q=questions[qi];let ok,mine,correct;
+if(q.t==='build'){ok=JSON.stringify(built)===JSON.stringify(q.answer);
+mine=built.join(' ');correct=q.answer.join(' ');}
+else{if(selected===null)return;ok=selected===q.c;mine=q.a[selected];correct=q.a[q.c];}
 checkBtn.style.display='none';
-if(ok){setCharState('happy');confetti();correctCount++;xp+=4;soundOk();
+const tb=document.getElementById('translationBar');if(tb)tb.style.display='none';
+if(ok){setCharState('happy');confetti(40);correctCount++;xp+=4;soundOk();
 document.getElementById('feedText').innerHTML='✅ Richtig!<br><small>💡 '+esc(q.exp)+'</small>';
 feedback.className='good';}
 else{setCharState('sad');soundBad();
-document.getElementById('feedText').innerHTML='❌ Richtige Antwort: '+esc(q.a[q.c])+'<br><small>💡 '+esc(q.exp)+'</small>';
+document.getElementById('feedText').innerHTML='❌ Richtige Antwort: '+esc(correct)+
+'<br><small>Du hast „'+esc(mine)+'“ gewählt.<br>💡 '+esc(q.exp)+'</small>';
 feedback.className='bad';}
 feedback.style.display='block';update();}
 function nextQ(){qi++;feedback.style.display='none';
 if(qi<questions.length){showQ();return;}
-soundOk();confetti();gems+=10;
-if(level>=(done[course.id]||0))done[course.id]=Math.min(25,level+1);
+gems+=10;
+if(questions.jumpTo!==undefined){
+if(correctCount>=8)setCourseProgress(Math.max(courseProgress(),questions.jumpTo));
+else alert('⏩ Noch nicht gesprungen. Du brauchst 8 von 10 richtig, du hattest '+correctCount+'.');}
+else if(level>=courseProgress())setCourseProgress(level+1);
 const today=new Date().toDateString();
 if(localStorage.getItem('lastDay')!==today){streak++;localStorage.setItem('lastDay',today);}
 update();
-app.innerHTML=`<div style="display:flex;justify-content:center">${charSVG('owl','celebrate')}</div>
-<h1>${course.icon} Level geschafft!</h1>
-<div class="card">🎯 ${correctCount} von ${questions.length} richtig<br>⚡ XP: ${xp}<br>🔥 Serie: ${streak} Tage<br>💎 +10 Juwelen</div>
-<button class="big green" onclick="openCourse('${course.id}')">WEITER IM KURS</button>
+const info=levelInfo(level);
+const chapterDone=info.level===9;
+const stageDone=chapterDone&&info.abschnitt===STAGE_SECTIONS[info.stufe]-1;
+if(chapterDone)specialAnimation();else{confetti();soundOk();}
+viewStage=info.stufe;viewSection=info.abschnitt;
+app.innerHTML=`${chapterDone?'<div class="trophy">🏆</div>':''}
+<div style="display:flex;justify-content:center">${charSVG('owl',chapterDone?'dance':'celebrate')}</div>
+<h1>${stageDone?'🎉 Stufe '+(info.stufe+1)+' geschafft!':chapterDone?'🎉 Kapitel geschafft!':'⭐ Level geschafft!'}</h1>
+<p>Stufe ${info.stufe+1}, Kapitel ${info.abschnitt+1} von ${STAGE_SECTIONS[info.stufe]}: ${chapterTopic(info.stufe,info.abschnitt)}</p>
+<div class="card">🎯 ${correctCount} von ${questions.length} richtig<br>
+📊 Score: ${String(score()).replace('.',',')}<br>⚡ XP: ${xp}<br>
+🔥 Serie: ${streak} Tage<br>💎 +10 Juwelen</div>
+${stageDone&&info.stufe<7?`<div class="card"><small style="color:#1cb0f6;font-weight:900">ANSCHLIESSEND</small>
+<h2>Stufe ${info.stufe+2}</h2><p>${stageGoalText(info.stufe+1)}<br><b>${STAGE_SECTIONS[info.stufe+1]} Kapitel warten!</b></p></div>`:''}
+<button class="big green" onclick="drawCoursePath()">WEITER AUF DEM WEG</button>
 <button class="big grey" onclick="showPage('home')">ALLE KURSE</button>`;}
+function showNextCard(){
+if(!cardQueue.length){cardTotal=0;
+const ov=document.getElementById('newCardOverlay');if(ov)ov.remove();
+showQ();return;}
+const item=cardQueue[0];
+const doneCards=cardTotal-cardQueue.length;
+soundClick();
+const ov=document.createElement('div');ov.id='newCardOverlay';
+ov.innerHTML=`
+<div class="duoTop">
+<button class="duoClose" onclick="skipCards()">✖️</button>
+<div class="duoProgress"><div style="width:${doneCards/cardTotal*100}%"></div></div>
+<span style="font-weight:900;color:#ce82ff">💜 ${doneCards}/${cardTotal}</span>
+</div>
+<div class="duoCharRow">${charSVG('owl','happy')}
+<div class="duoBubble">Neues Wort! 💜<br><small>Tippe auf die Karte, dann dreht sie sich um.</small></div></div>
+<div class="flipWrap cardSlideIn" id="flipWrap">
+<div class="flipInner" id="flipInner">
+<div class="flipFace"><div class="shine"></div>
+<div class="newBadge">💜 NEUES WORT</div>
+<div class="duoBlob">${item.icon}</div>
+<div class="duoWord">${esc(item.foreign)}</div>
+<div class="duoSub">${LANGS[item.lang][0]} ${LANGS[item.lang][1]}</div>
+<button class="duoSpeaker" onclick="event.stopPropagation();speakWord('${item.foreign.replace(/'/g,"\\'")}','${item.lang}')">🔊</button>
+<div class="duoHint">👆 ANTIPPEN ZUM UMDREHEN</div>
+</div>
+<div class="flipFace flipBack"><div class="shine"></div>
+<div class="newBadge">💾 WIRD GESPEICHERT</div>
+<div style="font-size:64px">${item.icon}</div>
+<div class="duoWord">${esc(item.foreign)}</div>
+<div class="duoDivider"></div>
+<div class="duoTrans">${esc(item.german)}</div>
+<p class="duoExample">${esc(item.example)}</p>
+<button class="duoSpeaker" onclick="event.stopPropagation();speakWord('${item.foreign.replace(/'/g,"\\'")}','${item.lang}')">🔊 ANHÖREN</button>
+<div class="duoHint">💜 Kommt zu deinen Neuen Sachen</div>
+</div>
+</div></div>
+<div class="duoBottom">
+<button class="duoBtn" id="duoMainBtn" onclick="duoCardButton()">UMDREHEN</button>
+</div>`;
+document.body.appendChild(ov);
+document.getElementById('flipWrap').onclick=flipCard;
+setTimeout(()=>{const b=document.querySelector('.duoProgress div');
+if(b)b.style.width=((doneCards+0.5)/cardTotal*100)+'%';},80);}
+function flipCard(){
+const inner=document.getElementById('flipInner');
+if(!inner||inner.classList.contains('flipped'))return;
+inner.classList.add('flipped');soundOk();confetti(25);
+const item=cardQueue[0];setCharState('happy');
+speakWord(item.foreign,item.lang);
+const btn=document.getElementById('duoMainBtn');
+if(btn)btn.textContent=cardQueue.length>1?'WEITER':'SPEICHERN UND WEITER';}
+function duoCardButton(){
+const inner=document.getElementById('flipInner');
+if(inner&&!inner.classList.contains('flipped')){flipCard();return;}
+saveCard();}
+function saveCard(){
+const item=cardQueue.shift();
+if(!savedNew.some(s=>s.lang===item.lang&&s.foreign===item.foreign))
+savedNew.push({...item,when:new Date().toLocaleDateString('de-DE')});
+save();
+const wrap=document.getElementById('flipWrap');
+if(wrap)wrap.classList.add('savedFly');
+soundOk();
+setTimeout(()=>{const ov=document.getElementById('newCardOverlay');
+if(ov)ov.remove();showNextCard();},750);}
+function skipCards(){
+while(cardQueue.length){const item=cardQueue.shift();
+if(!savedNew.some(s=>s.lang===item.lang&&s.foreign===item.foreign))
+savedNew.push({...item,when:new Date().toLocaleDateString('de-DE')});}
+save();cardTotal=0;
+const ov=document.getElementById('newCardOverlay');if(ov)ov.remove();
+showQ();}
+function drawNewThings(){
+checkBtn.style.display='none';feedback.style.display='none';
+app.innerHTML=`<button class="big grey" onclick="showPage('home')">⬅️ ZURÜCK</button>
+<div style="display:flex;justify-content:center">${charSVG('owl','happy')}</div>
+<h1>💜 Neue Sachen</h1>
+<p>${savedNew.length} neue Wörter gespeichert</p>
+${savedNew.length?[...savedNew].reverse().map(s=>`
+<div class="card" style="text-align:left;border-color:#a560e8;background:linear-gradient(160deg,#3b2158,#202f36)">
+<span style="font-size:36px">${s.icon}</span>
+<b style="font-size:24px"> ${esc(s.foreign)}</b> = ${esc(s.german)}<br>
+<small>${LANGS[s.lang][0]} ${LANGS[s.lang][1]} · gelernt am ${s.when}</small><br>
+<small>${esc(s.example)}</small>
+<button class="big purple" onclick="speakWord('${s.foreign.replace(/'/g,"\\'")}','${s.lang}')">🔊 ANHÖREN</button>
+</div>`).join('')
+:'<div class="card">Noch leer! Mache ein Sprachen-Level, dann kommen hier deine lila Karten rein 💜</div>'}`;}
+function wordDict(){
+const l=langKey(),d={};
+WORDS.forEach(w=>{d[w[2][l].toLowerCase()]={de:w[0],icon:w[1],foreign:w[2][l]};
+d[w[0].toLowerCase()]={de:w[2][l],icon:w[1],foreign:w[0]};});
+if(EXTRA_WORDS[l])Object.keys(EXTRA_WORDS[l]).forEach(k=>{
+if(!d[k])d[k]={de:EXTRA_WORDS[l][k],icon:'💬',foreign:k};});
+SENTENCES.forEach(s=>{sentenceIn(s,l).replace(/[¿?¡!.,]/g,'').split(' ').forEach(word=>{
+const k=word.toLowerCase();
+if(k.length>2&&!d[k])d[k]={de:'aus dem Satz: „'+s[0]+'“',icon:s[1],foreign:word};});});
+return d;}
+function decorateWords(){
+if(!course||!isLangCourse())return;
+const d=wordDict();
+const keys=Object.keys(d).sort((a,b)=>b.length-a.length);
+if(!keys.length)return;
+const pattern=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?=$|[^A-Za-zÄÖÜäöüß])','gi');
+document.querySelectorAll('.bubble,.chatL span,.card,h1,h2,p').forEach(el=>{
+if(el.dataset.decorated)return;el.dataset.decorated='1';
+const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+nodes.forEach(node=>{
+pattern.lastIndex=0;
+if(!pattern.test(node.textContent))return;pattern.lastIndex=0;
+const span=document.createElement('span');
+span.innerHTML=esc(node.textContent).replace(pattern,(m,p1,word)=>
+p1+'<span class="tapWord" data-word="'+esc(word.toLowerCase())+'">'+esc(word)+'</span>');
+node.parentNode.replaceChild(span,node);});});}
+function showTranslation(word){
+const d=wordDict(),hit=d[word.toLowerCase()];
+if(!hit)return;
+let bar=document.getElementById('translationBar');
+if(!bar){bar=document.createElement('div');bar.id='translationBar';document.body.appendChild(bar);}
+bar.innerHTML=`<button onclick="document.getElementById('translationBar').style.display='none'">✖️</button>
+<div style="font-size:26px;font-weight:900">${hit.icon} ${esc(hit.foreign)}</div>
+<div style="font-size:21px;margin-top:4px">= ${esc(hit.de)}</div>
+<small style="color:#f3e2ff">${LANGS[langKey()][0]} ${LANGS[langKey()][1]}</small>
+<button onclick="speakWord('${hit.foreign.replace(/'/g,"\\'")}','${langKey()}')">🔊</button>`;
+bar.style.display='block';soundClick();}
+document.addEventListener('click',e=>{
+const el=e.target.closest('.tapWord');
+if(el){e.stopPropagation();showTranslation(el.dataset.word);}},true);
 function drawLeague(){const rows=[['Anna',xp+120],['Du',xp],['Ben',Math.max(0,xp-40)],['Mia',Math.max(0,xp-90)]].sort((a,b)=>b[1]-a[1]);
 app.innerHTML='<h1>🏆 Liga</h1>'+rows.map((r,i)=>`<div class="card" style="text-align:left">${i+1}. ${r[0]==='Du'?'⭐':''} ${r[0]} — ⚡ ${r[1]}</div>`).join('');}
-function drawQuests(){const total=Object.values(done).reduce((a,b)=>a+b,0);
+function drawQuests(){
 app.innerHTML=`<h1>🎯 Quests</h1>
 <div class="card" style="text-align:left">${xp>=50?'✅':'⬜'} Sammle 50 XP (${xp}/50)</div>
-<div class="card" style="text-align:left">${total>=5?'✅':'⬜'} Schaffe 5 Level (${total}/5)</div>
+<div class="card" style="text-align:left">${savedNew.length>=10?'✅':'⬜'} Lerne 10 neue Wörter (${savedNew.length}/10)</div>
 <div class="card" style="text-align:left">${streak>=3?'✅':'⬜'} 3 Tage Serie (${streak}/3)</div>`;}
 function drawProfile(){
 app.innerHTML=`<div style="display:flex;justify-content:center">${charSVG('owl','happy')}</div>
 <h1>${esc(profile.name)}</h1>
 <div class="card">🎒 Klasse ${profile.klasse}<br>🏫 ${esc(profile.schule)}${profile.schulname?' · '+esc(profile.schulname):''}<br>
 📍 ${esc(profile.land)}<br>💪 Schweres Fach: ${esc(profile.schwer)}<br>
+🌍 Sprache: ${LANGS[lang][0]} ${LANGS[lang][1]}<br>
+💜 Neue Wörter: ${savedNew.length}<br>
+📊 Score: ${String(score()).replace('.',',')} (${STAGES[myStage()].name})<br>
 ⚡ XP: ${xp}<br>🔥 Serie: ${streak}<br>💎 Juwelen: ${gems}</div>
-<button class="big" onclick="profile=null;showPage('home')">🎒 KLASSE / SCHULE ÄNDERN</button>`;}
+<h2>🎒 Klasse und Schule ändern</h2>
+<p><small>Dein Fortschritt bleibt dabei erhalten!</small></p>
+${profileForm('pf',profile)}
+<button class="big green" onclick="saveProfile()">💾 SPEICHERN</button>
+<h2>💾 Speicher sichern</h2>
+<p><small>Mit diesem Code kannst du deinen Fortschritt auf ein anderes Handy mitnehmen.</small></p>
+<button class="big" onclick="exportSave()">📋 SPEICHER-CODE KOPIEREN</button>
+<textarea id="importBox" placeholder="Speicher-Code hier einfügen"></textarea>
+<button class="big grey" onclick="importSave()">📥 SPEICHER LADEN</button>`;}
+function saveProfile(){profile=readProfile('pf');save();confetti(40);
+alert('✅ Gespeichert! Klasse '+profile.klasse+', '+profile.schule+'. Dein Fortschritt ist noch da.');drawProfile();}
+function exportSave(){
+const data={xp,gems,streak,lang,done,langDone,savedNew,profile,aiProvider,aiKey,aiModel,aiPlan};
+const code=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+navigator.clipboard.writeText(code).then(()=>alert('📋 Speicher-Code kopiert!'))
+.catch(()=>{document.getElementById('importBox').value=code;alert('Kopiere den Code aus dem Feld unten.');});}
+function importSave(){
+try{const data=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('importBox').value.trim()))));
+xp=data.xp||0;gems=data.gems??500;streak=data.streak||0;lang=data.lang||'en';
+done=data.done||{};langDone=data.langDone||{};savedNew=data.savedNew||[];profile=data.profile||profile;
+aiProvider=data.aiProvider||aiProvider;aiKey=data.aiKey||'';aiModel=data.aiModel||'';aiPlan=data.aiPlan||'';
+localStorage.setItem('aiProvider',aiProvider);localStorage.setItem('aiKey',aiKey);
+localStorage.setItem('aiModel',aiModel);localStorage.setItem('aiPlan',aiPlan);
+update();confetti();alert('✅ Speicher geladen! Alles wieder da.');showPage('home');}
+catch(e){alert('❌ Code geht nicht. Hast du ihn komplett kopiert?');}}
+function isStandalone(){return window.navigator.standalone===true||
+window.matchMedia('(display-mode: standalone)').matches;}
+function notifStatus(){
+if(!('Notification' in window))return '❌ Dieses Gerät kann hier keine Benachrichtigungen. Öffne LingBro vom Home-Bildschirm, nicht in Safari.';
+if(Notification.permission==='granted')return '✅ Benachrichtigungen sind erlaubt!';
+if(Notification.permission==='denied')return '❌ Benachrichtigungen sind verboten. iPhone Einstellungen, LingBro, Mitteilungen erlauben.';
+return '⏳ Noch nicht erlaubt. Drücke auf den Knopf unten.';}
+function drawReminders(){
+checkBtn.style.display='none';feedback.style.display='none';
+app.innerHTML=`<button class="big grey" onclick="showPage('home')">⬅️ ZURÜCK</button>
+<div style="display:flex;justify-content:center">${charSVG('owl','happy')}</div>
+<h1>🔔 Erinnerungen</h1>
+<p>Lingo erinnert dich, damit du deine Serie 🔥 nicht verlierst.</p>
+<div class="card" style="text-align:left">
+${isStandalone()?'✅ Du hast LingBro vom Home-Bildschirm geöffnet. Perfekt!':'⚠️ Du bist gerade in Safari. So geht es:<br><br>1️⃣ Unten auf <b>Teilen</b> drücken<br>2️⃣ <b>Zum Home-Bildschirm</b> antippen<br>3️⃣ <b>Hinzufügen</b> drücken<br>4️⃣ LingBro vom Home-Bildschirm öffnen'}
+</div>
+<div class="card" style="text-align:left">${notifStatus()}</div>
+<button class="big green" onclick="enableNotifications()">🔔 BENACHRICHTIGUNGEN ERLAUBEN</button>
+<div class="card" style="text-align:left">
+<label><b>⏰ Um wie viel Uhr soll Lingo dich erinnern?</b></label>
+<input type="time" id="reminderInput" value="${reminderTime}">
+<label style="display:flex;align-items:center;gap:10px;font-weight:800">
+<input type="checkbox" id="reminderToggle" ${remindersOn?'checked':''} style="width:26px;height:26px">
+Erinnerung an</label>
+</div>
+<button class="big" onclick="saveReminder()">💾 SPEICHERN</button>
+<button class="big grey" onclick="sendNotification('💙 LingBro','Test! So sieht deine Erinnerung aus 🦉')">🧪 TEST-BENACHRICHTIGUNG</button>`;}
+async function enableNotifications(){
+if(!('Notification' in window)){
+alert('❌ Geht hier nicht. Öffne LingBro vom Home-Bildschirm.');return;}
+const result=await Notification.requestPermission();
+if(result==='granted'){remindersOn=true;localStorage.setItem('remindersOn','1');
+sendNotification('💙 LingBro','Geschafft! Lingo erinnert dich jetzt ans Lernen 🦉🔥');}
+drawReminders();}
+function saveReminder(){
+reminderTime=document.getElementById('reminderInput').value||'17:00';
+remindersOn=document.getElementById('reminderToggle').checked;
+localStorage.setItem('reminderTime',reminderTime);
+localStorage.setItem('remindersOn',remindersOn?'1':'0');
+confetti(30);alert('✅ Gespeichert! Erinnerung um '+reminderTime+' Uhr.');}
+async function sendNotification(title,body){
+if(!('Notification' in window)||Notification.permission!=='granted'){alert(title+'\n'+body);return;}
+try{
+if('serviceWorker' in navigator){
+const reg=await navigator.serviceWorker.getRegistration();
+if(reg){await reg.showNotification(title,{body:body,icon:'icon.png'});return;}}
+new Notification(title,{body:body,icon:'icon.png'});}
+catch(e){alert(title+'\n'+body);}}
+function checkReminder(){
+if(!remindersOn)return;
+const now=new Date();
+const t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+if(t!==reminderTime)return;
+const today=now.toDateString();
+if(localStorage.getItem('lastReminded')===today)return;
+if(localStorage.getItem('lastDay')===today)return;
+localStorage.setItem('lastReminded',today);
+sendNotification('🦉 Lingo wartet auf dich!',
+'Hey '+(profile?profile.name:'Bro')+', 5 Minuten lernen? Deine Serie ist bei 🔥 '+streak+' Tagen!');}
+setInterval(checkReminder,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminder();});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function drawSettings(){const p=AI_PROVIDERS[aiProvider];
 app.innerHTML=`<h1>⚙️ Einstellungen</h1><h2>🤖 KI-Steuerung</h2>
 <select onchange="aiProvider=this.value;localStorage.setItem('aiProvider',aiProvider);drawSettings()">
@@ -383,12 +928,12 @@ ${Object.keys(AI_PROVIDERS).map(k=>`<option value="${k}" ${k===aiProvider?'selec
 <div class="card" style="text-align:left"><b>📖 So geht es:</b><br>
 1️⃣ Anbieter auswählen<br>2️⃣ Website öffnen<br>3️⃣ Anmelden und Key erstellen<br>
 4️⃣ Key hier einfügen und speichern<br>5️⃣ Modelle laden und eins antippen<br>
-<small>⚠️ Teile deinen Key mit niemandem! Er bleibt nur auf deinem Handy.</small></div>
+<small>⚠️ Teile deinen Key mit niemandem!</small></div>
 <input type="password" id="aiKeyInput" placeholder="Key hier einfügen" value="${aiKey}">
 <button class="big green" onclick="saveKey()">💾 KEY SPEICHERN</button>
 <button class="big" onclick="loadModels()">🔍 MODELLE LADEN</button>
 <p>Ausgewähltes Modell: <b>${aiModel||'keins'}</b></p><div id="modelList"></div>
-<button class="big grey" onclick="if(confirm('Alles löschen?')){localStorage.clear();location.reload();}">⚠️ ALLES LÖSCHEN</button>`;}
+<button class="big grey" onclick="if(confirm('Wirklich ALLES löschen?')){localStorage.clear();location.reload();}">⚠️ ALLES LÖSCHEN</button>`;}
 function saveKey(){aiKey=document.getElementById('aiKeyInput').value.trim();localStorage.setItem('aiKey',aiKey);alert('✅ Gespeichert!');}
 async function loadModels(){const box=document.getElementById('modelList');
 if(!aiKey){box.innerHTML='<p>❌ Erst Key eingeben und speichern!</p>';return;}
@@ -403,7 +948,7 @@ async function askAI(prompt){
 try{const r=await fetch(AI_PROVIDERS[aiProvider].base+'/chat/completions',{method:'POST',
 headers:{'Content-Type':'application/json','Authorization':'Bearer '+aiKey},
 body:JSON.stringify({model:aiModel,messages:[
-{role:'system',content:'Du bist Lingo, ein freundlicher blauer Lern-Vogel in der App LingBro. Antworte kurz, einfach und auf Deutsch.'},
+{role:'system',content:'Du bist Lingo, ein freundlicher blauer Lern-Vogel in der App LingBro. Antworte kurz, einfach und auf Deutsch, mit Beispielen.'},
 {role:'user',content:prompt}]})});
 if(!r.ok)throw new Error('Fehler '+r.status);
 const data=await r.json();return data.choices[0].message.content;}
@@ -422,11 +967,11 @@ const found=SUBJECTS.find(s=>lower.includes(s.name.toLowerCase()));
 if(lower.includes('öffne')||lower.includes('starte')||lower.includes('mach')){
 if(found){openCourse(found.id);return;}
 if(lower.includes('lernplan')||lower.includes('plan')){showPage('plan');return;}
-if(lower.includes('shop')||lower.includes('liga')){showPage('league');return;}}
+if(lower.includes('score')){showPage('scores');return;}}
 const out=document.getElementById('aiOutput');
-if(!aiKey||!aiModel){out.innerHTML='❌ Für Erklärungen brauchst du einen kostenlosen Key in den ⚙️ Einstellungen. Kurse öffnen geht auch ohne KI, sag zum Beispiel "Öffne Mathe".';return;}
+if(!aiKey||!aiModel){out.innerHTML='❌ Für Erklärungen brauchst du einen kostenlosen Key in den ⚙️ Einstellungen. Kurse öffnen geht auch ohne KI.';return;}
 out.innerHTML='⏳ KI denkt nach...';
-const a=await askAI('Kind in Klasse '+profile.klasse+', '+profile.schule+'. Frage: '+text);
+const a=await askAI('Kind in Klasse '+profile.klasse+', '+profile.schule+'. Frage: '+text+'. Erkläre ausführlich aber einfach, mit einem Beispiel.');
 out.innerHTML=a?'🤖 '+esc(a).replace(/\n/g,'<br>'):'❌ Keine Antwort';}
 update();showPage('home');
 </script></body></html>
